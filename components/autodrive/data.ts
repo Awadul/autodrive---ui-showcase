@@ -1,3 +1,10 @@
+/** A headlight: centre and glow width, as percentages of the photo. */
+export interface Lamp {
+  x: number;
+  y: number;
+  size: number;
+}
+
 export interface Car {
   id: string;
   name: string;
@@ -5,8 +12,9 @@ export interface Car {
   type: string;
   price: number;
   image: string;
-  /** Horizontal focus of the photo when it is cropped into a narrow lane. */
-  focus: string;
+  /** Horizontal focus, 0 to 1, when the photo is cropped. */
+  focus: number;
+  lamps: Lamp[];
   specs: { label: string; value: string }[];
   /** The photo's licence requires naming the photographer. */
   credit: { by: string; source: string; licence: string; licenceUrl: string };
@@ -48,7 +56,8 @@ export const CARS: Car[] = [
     type: "Sedan",
     price: 4500000,
     image: "/images/autodrive/bmw-5-series.jpg",
-    focus: "48% 50%",
+    focus: 0.48,
+    lamps: [{ x: 43, y: 56, size: 24 }, { x: 7.5, y: 50, size: 12 }],
     specs: specs("2022", "Diesel", "45K km", "2.0L TwinPower Turbo", "8-Speed Automatic", "RWD", "5 seats"),
     credit: {
       by: "Vauxford",
@@ -63,7 +72,8 @@ export const CARS: Car[] = [
     type: "Sedan",
     price: 4200000,
     image: "/images/autodrive/mercedes-c-class.jpg",
-    focus: "48% 50%",
+    focus: 0.48,
+    lamps: [{ x: 39.5, y: 54.5, size: 24 }, { x: 7.5, y: 49, size: 12 }],
     specs: specs("2021", "Gasoline", "38K km", "2.0L Turbo Inline-4", "9G-Tronic Automatic", "RWD", "5 seats"),
     credit: {
       by: "M 93",
@@ -78,7 +88,8 @@ export const CARS: Car[] = [
     type: "Sedan",
     price: 1800000,
     image: "/images/autodrive/toyota-corolla.jpg",
-    focus: "44% 50%",
+    focus: 0.44,
+    lamps: [{ x: 44, y: 47.5, size: 24 }, { x: 9, y: 47, size: 12 }],
     specs: specs("2023", "Gasoline", "22K km", "1.8L Naturally Aspirated", "CVT Automatic", "FWD", "5 seats"),
     credit: {
       by: "Gold Pony",
@@ -93,7 +104,8 @@ export const CARS: Car[] = [
     type: "SUV",
     price: 5800000,
     image: "/images/autodrive/range-rover-evoque.jpg",
-    focus: "48% 50%",
+    focus: 0.48,
+    lamps: [{ x: 31, y: 45.5, size: 24 }, { x: 6, y: 42, size: 12 }],
     specs: specs("2021", "Diesel", "42K km", "2.0L Ingenium Turbo", "9-Speed Automatic", "AWD", "5 seats"),
     credit: {
       by: "M 93",
@@ -146,27 +158,22 @@ export const SECTIONS = [
   { id: "inventory", label: "Inventory" },
   { id: "services", label: "Services" },
   { id: "about", label: "About" },
-  { id: "testimonials", label: "Testimonials" },
+  { id: "making", label: "Making of" },
   { id: "contact", label: "Contact" },
 ];
 
-export const TESTIMONIALS = [
+/** Every statement here is true of this site. Keep it that way when the site changes. */
+export const MAKING = [
   {
-    name: "John Michael C.",
-    avatar: "/images/autodrive/avatar-1.jpg",
-    quote:
-      "Buying my first car felt overwhelming until I walked into AutoDrive. The team explained every option clearly and I drove home happy in my BMW.",
+    title: "The idea",
+    text: "One light switch runs through the page. It wakes the garage at the start, lights each car as you choose it, and is waiting for you at the end.",
   },
   {
-    name: "Sarah Johnson",
-    avatar: "/images/autodrive/avatar-2.jpg",
-    quote:
-      "The financing process was simple and transparent. No hidden fees and no pressure. I got the car I wanted at a price that fit my budget.",
+    title: "The film",
+    text: "The opening is an AI-generated clip that begins from a single still of the garage. You can skip it, and slow connections go straight to the showroom.",
   },
   {
-    name: "David Rodriguez",
-    avatar: "/images/autodrive/avatar-3.jpg",
-    quote:
-      "Professional, friendly and fast. AutoDrive found the exact SUV I was looking for and had it ready for a test drive the same day.",
+    title: "The testing",
+    text: "Every section was checked from a small phone to a very wide monitor, by keyboard alone, and with motion turned off.",
   },
 ];

@@ -2,7 +2,7 @@ import Image from "next/image";
 import { container, sectionHeading } from "./ui";
 import styles from "./autodrive.module.css";
 
-const FEATURES = ["Verified dealers", "Expert support", "Easy financing", "Test drive available"];
+const FEATURES = ["Prices up front", "Full specifications", "Cars you can save", "Test drive by email"];
 
 export function Services() {
   return (
@@ -22,11 +22,11 @@ export function Services() {
       <div className={`${container} relative pb-14 pt-[40svh] lg:pb-20`}>
         <div className="grid gap-x-16 gap-y-5 lg:grid-cols-2 lg:items-end">
           <h2 data-reveal="rise" className={`${sectionHeading} text-white`}>
-            Your trusted car dealer
+            Less sales talk, more car
           </h2>
           <p data-reveal="rise" className="max-w-[36em] text-pretty text-lg leading-relaxed lg:justify-self-end">
-            We are committed to providing the best cars and services to keep our customers
-            satisfied, with expert guidance and a smooth buying experience from start to finish.
+            Choose a car, see its price and details, and book a drive. There is no form to fill in
+            and no call to wait for.
           </p>
         </div>
         <ul className="mt-10 grid grid-cols-2 gap-x-8 gap-y-6 text-lg leading-snug lg:mt-16 lg:grid-cols-4">

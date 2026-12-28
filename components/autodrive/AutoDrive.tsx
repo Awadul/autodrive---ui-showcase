@@ -10,7 +10,7 @@ import { Hero } from "./Hero";
 import { Showroom } from "./Showroom";
 import { Services } from "./Services";
 import { About } from "./About";
-import { Testimonials } from "./Testimonials";
+import { Making } from "./Making";
 import { Contact } from "./Contact";
 import { VideoModal } from "./VideoModal";
 import { SmartLink } from "./SmartLink";
@@ -41,7 +41,7 @@ export function AutoDrive() {
           <Showroom car={car} onSelect={setCar} />
           <Services />
           <About />
-          <Testimonials />
+          <Making />
           <Contact car={car} />
         </main>
         <footer className={`${container} flex flex-wrap items-center justify-between gap-x-8 gap-y-2 py-8 text-sm text-subtle`}>

@@ -14,9 +14,9 @@ const barlow = Barlow({
 });
 
 export const metadata: Metadata = {
-  title: "AutoDrive | Luxury cars in Islamabad",
+  title: "AutoDrive | Interactive car showroom, Islamabad",
   description:
-    "Explore our premium collection of cars and book a test drive at our Islamabad showroom.",
+    "A dark garage, four cars and a light switch. A proof-of-work website by Muhammad Awais Abdullah.",
   authors: [AUTHOR],
   creator: AUTHOR.name,
 };

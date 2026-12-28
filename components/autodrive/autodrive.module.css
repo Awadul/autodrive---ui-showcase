@@ -42,6 +42,13 @@
   }
 }
 
+/* The ending carries more text below the car on upright screens. */
+@media (max-aspect-ratio: 1 / 1) {
+  .ending {
+    --frame-height: max(100svh, 940px);
+  }
+}
+
 /* ---------- Hero lights ---------- */
 .photo,
 .lamp {
@@ -56,7 +63,8 @@
   animation: lamp 2.2s ease-out backwards;
 }
 .line {
-  animation: rise 1s cubic-bezier(0.16, 1, 0.3, 1) 0.5s backwards;
+  /* Moves without fading, so the headline is painted while the film still covers it. */
+  animation: settle 1s cubic-bezier(0.16, 1, 0.3, 1) 0.5s backwards;
 }
 .late {
   animation: rise 1s cubic-bezier(0.16, 1, 0.3, 1) 0.65s backwards;
@@ -99,6 +107,11 @@
     opacity: 1;
   }
 }
+@keyframes settle {
+  from {
+    transform: translateY(18px);
+  }
+}
 @keyframes rise {
   from {
     opacity: 0;
@@ -117,6 +130,61 @@
 .shot[data-active="true"] {
   opacity: 1;
   transform: none;
+}
+/* Keeps the photo's own proportions while covering the stage, so a glow placed in
+   photo percentages stays on its headlight at every crop. */
+.stage {
+  container-type: size;
+}
+.cover {
+  --w: max(100cqw, 100cqh * var(--ratio));
+  position: absolute;
+  left: calc((100cqw - var(--w)) * var(--focus));
+  top: calc((100cqh - var(--w) / var(--ratio)) / 2);
+  width: var(--w);
+  aspect-ratio: var(--ratio);
+}
+/* Daylight photos, graded towards the evening of the garage. */
+.graded {
+  filter: brightness(0.16) saturate(0.4);
+  transition: filter 0.5s;
+}
+[data-lit="true"] .graded {
+  filter: brightness(0.8) contrast(1.08) saturate(0.8);
+}
+.glow {
+  opacity: 0;
+  background: radial-gradient(
+    closest-side,
+    rgb(235 243 255 / 0.95),
+    rgb(200 222 255 / 0.35) 22%,
+    rgb(190 215 255 / 0.1) 55%,
+    transparent
+  );
+  transition: opacity 0.3s;
+}
+[data-lit="true"] > :not([data-active="false"]) > .glow {
+  opacity: 1;
+  animation: strike 0.8s ease-out;
+}
+.litLayer {
+  opacity: 0;
+  transition: opacity 0.6s;
+}
+[data-lit="true"] .litLayer {
+  opacity: 1;
+}
+@keyframes strike {
+  0%,
+  10% {
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.8;
+  }
+  40% {
+    opacity: 0.1;
+  }
 }
 .stageShade {
   background: linear-gradient(to bottom, transparent 45%, rgb(8 9 11 / 0.86));
@@ -153,16 +221,6 @@
     transparent 24%,
     transparent 40%,
     color-mix(in srgb, var(--ds-surface-sunken) 90%, transparent) 78%,
-    var(--ds-surface-sunken)
-  );
-}
-
-.closing {
-  background: linear-gradient(
-    to bottom,
-    var(--ds-surface-sunken),
-    transparent 28%,
-    rgb(8 9 11 / 0.35) 60%,
     var(--ds-surface-sunken)
   );
 }

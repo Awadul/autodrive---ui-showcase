@@ -3,7 +3,8 @@
 import { useRef, useState, type PointerEvent, type RefObject } from "react";
 import Image from "next/image";
 import { motion, useMotionValue, useScroll, useSpring, useTransform } from "framer-motion";
-import { Lightbulb, LightbulbOff, Play } from "lucide-react";
+import { Play } from "lucide-react";
+import { LightSwitch } from "./Lamp";
 import { button, container, display } from "./ui";
 import styles from "./autodrive.module.css";
 
@@ -84,8 +85,11 @@ export function Hero({
       >
         <div>
           <h1 className={`${styles.line} ${display} max-w-[13em] text-white`}>
-            Luxury cars for a better tomorrow
+            <span className="max-sm:block">Step in.</span> Hit the lights.
           </h1>
+          <p className={`${styles.late} mt-4 max-w-[34em] text-lg text-white/85`}>
+            Four cars, one dark garage, and the switch is yours.
+          </p>
           <div className={`${styles.late} mt-6 flex flex-wrap items-center gap-x-5 gap-y-3 pr-12 sm:gap-x-6 sm:pr-0 lg:mt-8`}>
             <a href="#inventory" className={button.glass}>
               Browse inventory
@@ -101,20 +105,12 @@ export function Hero({
             </button>
           </div>
         </div>
-        <button
-          type="button"
-          aria-pressed={lit}
-          aria-label="Showroom lights"
-          onClick={() => setLit((on) => !on)}
-          className={`${styles.late} ${button.glassSmall} absolute bottom-11 right-5 max-sm:w-10 sm:right-8 lg:bottom-[3.75rem] lg:right-16 max-sm:rounded-full max-sm:px-0`}
-        >
-          {lit ? (
-            <Lightbulb aria-hidden="true" className="h-4 w-4" />
-          ) : (
-            <LightbulbOff aria-hidden="true" className="h-4 w-4" />
-          )}
-          <span className="max-sm:hidden">Lights {lit ? "off" : "on"}</span>
-        </button>
+        <LightSwitch
+          lit={lit}
+          label="Garage lights"
+          onChange={setLit}
+          className={`${styles.late} absolute bottom-11 right-5 sm:right-8 lg:bottom-[3.75rem] lg:right-16`}
+        />
       </motion.div>
     </section>
   );

@@ -1,42 +1,70 @@
+"use client";
+
+import { useState } from "react";
 import Image from "next/image";
 import { EMAIL, LOCATION, type Car } from "./data";
+import { Lamp, LightSwitch } from "./Lamp";
 import { button, container, display } from "./ui";
 import styles from "./autodrive.module.css";
 
 const LINK = "w-fit py-1 transition-colors hover:text-white";
 
+const LAMPS = [
+  { x: 44.5, y: 56.5, size: 20 },
+  { x: 27.5, y: 57, size: 12 },
+];
+
 export function Contact({ car }: { car: Car }) {
+  const [lit, setLit] = useState(false);
   const subject = encodeURIComponent(`Test drive: ${car.name}`);
   return (
     <section
       id="contact"
-      className="relative flex min-h-[max(92svh,620px)] flex-col justify-end overflow-hidden"
+      className={`${styles.hero} ${styles.ending} relative flex flex-col justify-end overflow-hidden`}
     >
-      {/* The opening film's first frame: the garage with the lights off again. */}
-      <Image
-        src="/images/autodrive/intro-poster.webp"
-        alt=""
-        fill
-        sizes="(max-aspect-ratio: 16/9) 164vh, 100vw"
-        className="object-cover object-[45%_50%]"
-      />
-      <div aria-hidden="true" className={`${styles.closing} absolute inset-0`} />
-      <div className={`${container} relative flex flex-wrap items-end justify-between gap-x-16 gap-y-10 pb-16 pt-32 lg:pb-24`}>
+      {/* Two frames of the same shot: the garage goes dark again, until the switch is used. */}
+      <div aria-hidden="true" data-lit={lit} className={styles.heroFrame}>
+        <div className="absolute inset-0">
+          <Image
+            src="/images/autodrive/intro-poster.webp"
+            alt=""
+            fill
+            sizes="(max-aspect-ratio: 1/1) 125vh, max(112vw, 200vh)"
+            className="object-cover"
+          />
+          <Image
+            src="/images/autodrive/hero-car.jpg"
+            alt=""
+            fill
+            sizes="(max-aspect-ratio: 1/1) 125vh, max(112vw, 200vh)"
+            className={`${styles.litLayer} object-cover`}
+          />
+          {LAMPS.map((lamp) => (
+            <Lamp key={lamp.x} {...lamp} />
+          ))}
+        </div>
+      </div>
+      <div aria-hidden="true" className={`${styles.heroShade} absolute inset-0`} />
+      <div className={`${container} relative flex flex-wrap items-end justify-between gap-x-16 gap-y-10 pb-16 lg:pb-14`}>
         <div>
           <h2 data-reveal="rise" className={`${display} max-w-[11em] text-white`}>
-            Ready to find your dream car?
+            The last switch is yours
           </h2>
           <p className="mt-5 max-w-[34em] text-lg leading-relaxed">
-            Talk to our team today and book a test drive at our Islamabad showroom.
+            Booking opens an email to the person who made this site. Ask about the car, or about
+            the work.
           </p>
-          <a href={`mailto:${EMAIL}?subject=${subject}`} className={`${button.glass} mt-8`}>
-            <span>
-              Book the{" "}
-              <span key={car.id} className={`${styles.swap} inline-block`}>
-                {car.name}
+          <div className="mt-8 flex flex-wrap items-center gap-3">
+            <a href={`mailto:${EMAIL}?subject=${subject}`} className={button.glass}>
+              <span>
+                Book the{" "}
+                <span key={car.id} className={`${styles.swap} inline-block`}>
+                  {car.name}
+                </span>
               </span>
-            </span>
-          </a>
+            </a>
+            <LightSwitch lit={lit} label="Closing garage lights" onChange={setLit} />
+          </div>
         </div>
         <address className="flex flex-col text-lg not-italic">
           <a href={`mailto:${EMAIL}`} className={LINK}>

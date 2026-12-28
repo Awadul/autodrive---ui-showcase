@@ -6,8 +6,8 @@ import styles from "./intro.module.css";
 
 /** Seconds into the film when the car has all but left the frame. */
 const REVEAL_AT = 5.9;
-/** Give up if the film has not moved on for this long (slow network, blocked autoplay). */
-const STALL_MS = 3500;
+/** Give up if a started film has not moved on for this long (slow network, blocked autoplay). */
+const STALL_MS = 1500;
 
 export function replayIntro() {
   try {
@@ -45,6 +45,16 @@ export function Intro() {
     let lastMoved = performance.now();
     const watch = setInterval(() => {
       const now = performance.now();
+      if (lastTime === 0 && video.currentTime === 0) {
+        // The gate gave up waiting: stop, and drop the unfinished download.
+        if (root.dataset.intro !== "play") {
+          cleanUp();
+          video.removeAttribute("src");
+          video.load();
+        }
+        lastMoved = now;
+        return;
+      }
       if (video.currentTime !== lastTime || document.hidden) {
         lastTime = video.currentTime;
         lastMoved = now;

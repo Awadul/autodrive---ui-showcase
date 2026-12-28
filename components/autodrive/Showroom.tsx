@@ -15,7 +15,9 @@ import {
   type Car,
   type Filters,
 } from "./data";
+import { Lamp, LightSwitch } from "./Lamp";
 import { Odometer } from "./Odometer";
+import { useSavedCars } from "./savedCars";
 import { button, container, sectionHeading } from "./ui";
 import styles from "./autodrive.module.css";
 
@@ -31,12 +33,12 @@ function FilterSelect({
   onChange: (value: string) => void;
 }) {
   return (
-    <label className="relative max-sm:flex-1">
+    <label className="relative max-sm:flex-auto">
       <span className="sr-only">{label}</span>
       <select
         value={value}
         onChange={(event) => onChange(event.target.value)}
-        className="h-10 w-full cursor-pointer appearance-none rounded-xlarge bg-surface-raised pl-3 pr-7 text-sm sm:pl-4 sm:pr-9 text-default transition-colors hover:bg-surface-raised-hovered"
+        className="h-10 w-full [field-sizing:content] cursor-pointer appearance-none rounded-xlarge bg-surface-raised pl-2.5 pr-7 text-sm sm:pl-4 sm:pr-9 text-default transition-colors hover:bg-surface-raised-hovered"
       >
         {options.map((option) => (
           <option key={option}>{option}</option>
@@ -52,7 +54,8 @@ function FilterSelect({
 
 export function Showroom({ car, onSelect }: { car: Car; onSelect: (car: Car) => void }) {
   const [filters, setFilters] = useState<Filters>(NO_FILTERS);
-  const [saved, setSaved] = useState<string[]>([]);
+  const { saved, toggle } = useSavedCars();
+  const [lit, setLit] = useState(true);
   const available = CARS.filter((item) => matches(item, filters));
   const isFiltered = Object.values(filters).join() !== Object.values(NO_FILTERS).join();
   const isSaved = saved.includes(car.id);
@@ -70,7 +73,7 @@ export function Showroom({ car, onSelect }: { car: Car; onSelect: (car: Car) => 
     <section id="inventory" className={`${container} pb-28 pt-28 lg:pb-40 lg:pt-36`}>
       <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-6">
         <h2 data-reveal="rise" className={sectionHeading}>
-          Featured cars
+          Pick a car to light up
         </h2>
         <div className="flex w-full flex-wrap items-center gap-2 sm:w-auto">
           {isFiltered && available.length > 0 && (
@@ -121,22 +124,34 @@ export function Showroom({ car, onSelect }: { car: Car; onSelect: (car: Car) => 
       ) : (
         <>
           <div
-            data-reveal="rise"
             className="relative mt-8 aspect-[4/5] overflow-hidden rounded-xxlarge bg-surface-raised sm:aspect-[16/10] lg:mt-12 lg:aspect-[2/1]"
           >
-            {CARS.map((item) => (
-              <Image
-                key={item.id}
-                src={item.image}
-                alt={item.id === car.id ? item.name : ""}
-                aria-hidden={item.id !== car.id}
-                data-active={item.id === car.id}
-                fill
-                sizes="(max-width: 640px) 134vw, (max-width: 1600px) 94vw, 1472px"
-                className={`${styles.shot} object-cover`}
-                style={{ objectPosition: item.focus }}
-              />
-            ))}
+            <div
+              data-reveal="strike"
+              data-lit={lit}
+              className={`${styles.stage} absolute inset-0`}
+            >
+              {CARS.map((item) => (
+                <div
+                  key={item.id}
+                  aria-hidden={item.id !== car.id}
+                  data-active={item.id === car.id}
+                  className={`${styles.shot} ${styles.cover}`}
+                  style={{ "--ratio": 5 / 3, "--focus": item.focus } as CSSProperties}
+                >
+                  <Image
+                    src={item.image}
+                    alt={item.id === car.id ? item.name : ""}
+                    fill
+                    sizes="(max-width: 640px) 192vw, (max-width: 1600px) 94vw, 1472px"
+                    className={`${styles.graded} object-cover`}
+                  />
+                  {item.lamps.map((lamp) => (
+                    <Lamp key={lamp.x} {...lamp} />
+                  ))}
+                </div>
+              ))}
+            </div>
             <div aria-hidden="true" className={`${styles.stageShade} absolute inset-0`} />
             <div
               key={car.id}
@@ -145,6 +160,12 @@ export function Showroom({ car, onSelect }: { car: Car; onSelect: (car: Car) => 
               <h3 className="text-[clamp(2rem,4.4vw,4rem)] leading-[1.1]">{car.name}</h3>
               <Odometer value={car.price} className="text-[clamp(1.25rem,2vw,1.75rem)] lg:pb-2" />
             </div>
+            <LightSwitch
+              lit={lit}
+              label={`${car.name} lights`}
+              onChange={setLit}
+              className="absolute right-4 top-4 sm:right-6 sm:top-6"
+            />
           </div>
 
           <div className="-mx-5 mt-4 flex snap-x gap-3 overflow-x-auto px-5 [scrollbar-width:none] sm:mx-0 sm:grid sm:grid-cols-4 sm:gap-4 sm:px-0">
@@ -153,7 +174,10 @@ export function Showroom({ car, onSelect }: { car: Car; onSelect: (car: Car) => 
                 key={item.id}
                 type="button"
                 aria-pressed={item.id === car.id}
-                onClick={() => onSelect(item)}
+                onClick={() => {
+                  setLit(true);
+                  onSelect(item);
+                }}
                 className="group w-[42vw] shrink-0 cursor-pointer snap-start scroll-ml-5 rounded-xlarge text-left text-sm leading-5 sm:w-auto"
               >
                 <span className="relative block aspect-[16/10] overflow-hidden rounded-xlarge bg-surface-raised">
@@ -163,7 +187,7 @@ export function Showroom({ car, onSelect }: { car: Car; onSelect: (car: Car) => 
                     fill
                     sizes="(max-width: 640px) 42vw, 24vw"
                     className="object-cover opacity-50 transition-opacity duration-500 group-hover:opacity-80 group-aria-pressed:opacity-100"
-                    style={{ objectPosition: item.focus }}
+                    style={{ objectPosition: `${item.focus * 100}% 50%` }}
                   />
                 </span>
                 <span className="mt-3 block text-subtle transition-colors group-hover:text-default group-aria-pressed:text-default sm:text-base">
@@ -195,11 +219,7 @@ export function Showroom({ car, onSelect }: { car: Car; onSelect: (car: Car) => 
                 type="button"
                 aria-pressed={isSaved}
                 aria-label={`Save ${car.name}`}
-                onClick={() =>
-                  setSaved((ids) =>
-                    ids.includes(car.id) ? ids.filter((id) => id !== car.id) : [...ids, car.id]
-                  )
-                }
+                onClick={() => toggle(car.id)}
                 className={`${button.text} text-base`}
               >
                 <Heart

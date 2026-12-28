@@ -29,7 +29,7 @@ Open [http://localhost:3000](http://localhost:3000).
 
 - `app/page.tsx` — the front page
 - `components/autodrive/` — one file per section; `AutoDrive.tsx` puts them together
-- `components/autodrive/data.ts` — cars, filters, testimonials and menu links
+- `components/autodrive/data.ts` — cars, filters, "making of" texts and menu links
 - `public/images/autodrive/` — photos and the showreel video
 
 ## Skills
