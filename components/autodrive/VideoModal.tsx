@@ -34,15 +34,15 @@ export function VideoModal({ onClose }: { onClose: () => void }) {
       transition={{ duration: 0.2 }}
     >
       <motion.div
-        className="relative w-full max-w-4xl overflow-hidden rounded-xlarge bg-surface-overlay shadow-overlay"
+        className="relative w-full max-w-4xl overflow-hidden rounded-xxlarge bg-surface-overlay shadow-overlay"
         onClick={(event) => event.stopPropagation()}
-        initial={{ scale: 0.88, y: 40 }}
+        initial={{ scale: 0.97, y: 16 }}
         animate={{ scale: 1, y: 0 }}
-        exit={{ scale: 0.94, y: 20 }}
+        exit={{ scale: 0.98, y: 8 }}
         transition={{ type: "spring", stiffness: 320, damping: 32 }}
       >
         <div className="flex items-center justify-between gap-4 py-2 pl-4 pr-2 sm:pl-6">
-          <h2 className="text-lg font-[653] leading-6">Showroom tour</h2>
+          <h2 className="text-lg leading-6">Showroom tour</h2>
           <button
             ref={closeRef}
             type="button"

@@ -44,22 +44,22 @@ export function AutoDrive() {
           <Testimonials />
           <Contact car={car} />
         </main>
-        <footer className={`${container} flex flex-wrap items-center justify-between gap-x-8 gap-y-2 py-6 text-sm text-subtle`}>
+        <footer className={`${container} flex flex-wrap items-center justify-between gap-x-8 gap-y-2 py-8 text-sm text-subtle`}>
           <span>© 2026 AutoDrive. All rights reserved.</span>
-          <div className="-mx-4 flex gap-1">
+          <div className="flex gap-6">
             <button
               type="button"
               onClick={replayIntro}
-              className={`${button.subtle} text-sm motion-reduce:hidden`}
+              className={`${button.text} motion-reduce:hidden`}
             >
               Replay intro
             </button>
-            <a href="#home" className={`${button.subtle} text-sm`}>
+            <a href="#home" className={button.text}>
               Back to top
             </a>
           </div>
           <details className="basis-full">
-            <summary className="w-fit cursor-pointer py-2.5 font-medium transition-colors hover:text-default">
+            <summary className="w-fit cursor-pointer py-2.5 transition-colors hover:text-default">
               Photo credits
             </summary>
             <ul className="flex flex-col gap-3 pb-2 pt-2">

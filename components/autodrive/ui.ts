@@ -1,22 +1,24 @@
-/** Shared component styles, so every control and heading follows one recipe. */
+/**
+ * Shared component styles. The rules behind them:
+ * - type stays at its natural width and regular weight; size makes the hierarchy
+ * - a button is only as wide as its label
+ * - most buttons are frosted glass; one solid button on the page, for booking
+ * - red marks a state (lights on, saved, current), never a surface
+ */
 
 const BUTTON =
-  "group inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-medium px-4 text-base font-medium transition-[background-color,scale] active:scale-[.98]";
+  "inline-flex w-fit cursor-pointer items-center justify-center gap-2.5 rounded-xlarge transition-colors duration-200";
 
 export const button = {
-  /** One per section. */
-  primary: `${BUTTON} bg-brand-bold text-on-brand hover:bg-brand-bold-hovered active:bg-brand-bold-pressed`,
-  default: `${BUTTON} border border-line bg-neutral text-default hover:bg-neutral-hovered active:bg-neutral-pressed`,
-  /** For use over photographs, where a transparent fill would lose contrast. */
-  onPhoto: `${BUTTON} border border-line bg-surface-raised text-default hover:bg-surface-raised-hovered`,
-  subtle: `${BUTTON} text-subtle hover:bg-neutral hover:text-default active:bg-neutral-hovered`,
+  solid: `${BUTTON} h-12 bg-inverse px-6 text-base text-on-inverse hover:bg-inverse-hovered`,
+  glass: `${BUTTON} h-12 bg-glass px-6 text-base text-white backdrop-blur-2xl hover:bg-glass-hovered`,
+  /** For places where the button should stay in the background. */
+  glassSmall: `${BUTTON} h-10 bg-glass px-4 text-sm text-white backdrop-blur-2xl hover:bg-glass-hovered`,
+  text: "inline-flex min-h-10 w-fit cursor-pointer items-center gap-2 text-sm text-subtle transition-colors duration-200 hover:text-default",
 };
 
-export const buttonArrow = "h-4 w-4 transition-transform duration-200 group-hover:translate-x-1";
+export const display = "text-[clamp(2.375rem,1.75rem+2.75vw,4.75rem)] leading-[1.08] text-balance";
 
-export const sectionHeading =
-  "text-[clamp(1.75rem,3.2vw,2.75rem)] font-[653] leading-[1.1] tracking-[-0.015em]";
+export const sectionHeading = "text-[clamp(2.125rem,1.4rem+2.85vw,4rem)] leading-[1.1] text-balance";
 
-export const card = "rounded-large border border-line bg-surface-raised";
-
-export const container = "mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-12";
+export const container = "mx-auto w-full max-w-[1600px] px-5 sm:px-8 lg:px-16";

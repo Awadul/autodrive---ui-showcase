@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
-import { Archivo } from "next/font/google";
+import { Barlow } from "next/font/google";
 import { INTRO_GATE } from "@/components/autodrive/introGate";
 import "./globals.css";
 
-const archivo = Archivo({
+// A DIN-like face drawn from road signs and number plates. Two weights only:
+// 400 for everything, 500 for small labels.
+const barlow = Barlow({
   subsets: ["latin", "latin-ext"],
-  axes: ["wdth"],
+  weight: ["400", "500"],
   display: "swap",
   fallback: ["Arial", "sans-serif"],
 });
@@ -23,7 +25,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" data-scroll-behavior="smooth" suppressHydrationWarning={true}>
-      <body className={`${archivo.className} antialiased`}>
+      <body className={`${barlow.className} antialiased`}>
         <script dangerouslySetInnerHTML={{ __html: INTRO_GATE }} />
         {children}
       </body>

@@ -3,10 +3,20 @@
 import { useState, type CSSProperties } from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
-import { ArrowRight, ChevronDown, Heart } from "lucide-react";
-import { BRANDS, CARS, NO_FILTERS, PRICE_RANGES, TYPES, matches, type Car, type Filters } from "./data";
+import { ChevronDown, Heart } from "lucide-react";
+import {
+  BRANDS,
+  CARS,
+  NO_FILTERS,
+  PRICE_RANGES,
+  TYPES,
+  formatPrice,
+  matches,
+  type Car,
+  type Filters,
+} from "./data";
 import { Odometer } from "./Odometer";
-import { button, buttonArrow, card, container, sectionHeading } from "./ui";
+import { button, container, sectionHeading } from "./ui";
 import styles from "./autodrive.module.css";
 
 function FilterSelect({
@@ -21,23 +31,21 @@ function FilterSelect({
   onChange: (value: string) => void;
 }) {
   return (
-    <label className="flex flex-1 flex-col gap-1 text-xs font-medium text-subtle">
-      {label}
-      <span className="relative">
-        <select
-          value={value}
-          onChange={(event) => onChange(event.target.value)}
-          className="h-11 w-full min-w-[136px] cursor-pointer appearance-none rounded-medium border border-line-input bg-input pl-3 pr-9 text-base font-normal text-default transition-colors hover:bg-input-hovered"
-        >
-          {options.map((option) => (
-            <option key={option}>{option}</option>
-          ))}
-        </select>
-        <ChevronDown
-          aria-hidden="true"
-          className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2"
-        />
-      </span>
+    <label className="relative max-sm:flex-1">
+      <span className="sr-only">{label}</span>
+      <select
+        value={value}
+        onChange={(event) => onChange(event.target.value)}
+        className="h-10 w-full cursor-pointer appearance-none rounded-xlarge bg-surface-raised pl-3 pr-7 text-sm sm:pl-4 sm:pr-9 text-default transition-colors hover:bg-surface-raised-hovered"
+      >
+        {options.map((option) => (
+          <option key={option}>{option}</option>
+        ))}
+      </select>
+      <ChevronDown
+        aria-hidden="true"
+        className="pointer-events-none absolute right-2 top-1/2 sm:right-3 h-4 w-4 -translate-y-1/2 text-icon-subtle"
+      />
     </label>
   );
 }
@@ -59,15 +67,21 @@ export function Showroom({ car, onSelect }: { car: Car; onSelect: (car: Car) => 
   }
 
   return (
-    <section id="inventory" className={`${container} py-20`}>
+    <section id="inventory" className={`${container} pb-28 pt-28 lg:pb-40 lg:pt-36`}>
       <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-6">
-        <h2
-          data-reveal="wide"
-          className={`${styles.wide} ${sectionHeading}`}
-        >
+        <h2 data-reveal="rise" className={sectionHeading}>
           Featured cars
         </h2>
-        <div className="flex w-full flex-wrap gap-3 md:w-auto">
+        <div className="flex w-full flex-wrap items-center gap-2 sm:w-auto">
+          {isFiltered && available.length > 0 && (
+            <button
+              type="button"
+              onClick={() => setFilters(NO_FILTERS)}
+              className={`${button.text} mr-3 max-sm:order-last`}
+            >
+              Clear filters
+            </button>
+          )}
           <FilterSelect
             label="Brand"
             value={filters.brand}
@@ -88,129 +102,113 @@ export function Showroom({ car, onSelect }: { car: Car; onSelect: (car: Car) => 
           />
         </div>
       </div>
-
-      <div className="mb-3 mt-4 flex min-h-11 items-center gap-2 text-sm text-subtle">
-        <p aria-live="polite">
-          {available.length === CARS.length
-            ? `${CARS.length} cars in the showroom`
-            : `Showing ${available.length} of ${CARS.length} cars`}
-        </p>
-        {isFiltered && available.length > 0 && (
-          <button type="button" onClick={() => setFilters(NO_FILTERS)} className={`${button.subtle} text-sm`}>
-            Clear filters
-          </button>
-        )}
-      </div>
+      <p aria-live="polite" className="sr-only">
+        {`Showing ${available.length} of ${CARS.length} cars`}
+      </p>
 
       {available.length === 0 ? (
         <motion.div
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          className={`${card} flex min-h-[380px] flex-col items-center justify-center gap-2 p-6 text-center`}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          className="flex min-h-[420px] flex-col items-start justify-center gap-2"
         >
-          <h3 className="text-xl font-[653]">No cars match your search</h3>
-          <p className="mb-4 text-subtle">Try another brand, type or price range.</p>
-          <button
-            type="button"
-            onClick={() => setFilters(NO_FILTERS)}
-            className={button.primary}
-          >
+          <h3 className="text-2xl">No cars match your search</h3>
+          <p className="mb-5 text-subtle">Try another brand, type or price range.</p>
+          <button type="button" onClick={() => setFilters(NO_FILTERS)} className={button.glass}>
             Show all cars
           </button>
         </motion.div>
       ) : (
         <>
-          <div className={styles.lanes} data-reveal="drop">
+          <div
+            data-reveal="rise"
+            className="relative mt-8 aspect-[4/5] overflow-hidden rounded-xxlarge bg-surface-raised sm:aspect-[16/10] lg:mt-12 lg:aspect-[2/1]"
+          >
             {CARS.map((item) => (
+              <Image
+                key={item.id}
+                src={item.image}
+                alt={item.id === car.id ? item.name : ""}
+                aria-hidden={item.id !== car.id}
+                data-active={item.id === car.id}
+                fill
+                sizes="(max-width: 640px) 134vw, (max-width: 1600px) 94vw, 1472px"
+                className={`${styles.shot} object-cover`}
+                style={{ objectPosition: item.focus }}
+              />
+            ))}
+            <div aria-hidden="true" className={`${styles.stageShade} absolute inset-0`} />
+            <div
+              key={car.id}
+              className={`${styles.swap} absolute inset-x-0 bottom-0 flex flex-wrap items-end justify-between gap-x-10 gap-y-1 p-5 text-white sm:p-8 lg:p-10`}
+            >
+              <h3 className="text-[clamp(2rem,4.4vw,4rem)] leading-[1.1]">{car.name}</h3>
+              <Odometer value={car.price} className="text-[clamp(1.25rem,2vw,1.75rem)] lg:pb-2" />
+            </div>
+          </div>
+
+          <div className="-mx-5 mt-4 flex snap-x gap-3 overflow-x-auto px-5 [scrollbar-width:none] sm:mx-0 sm:grid sm:grid-cols-4 sm:gap-4 sm:px-0">
+            {available.map((item) => (
               <button
                 key={item.id}
                 type="button"
-                className={styles.lane}
                 aria-pressed={item.id === car.id}
-                aria-label={item.name}
-                disabled={!available.includes(item)}
                 onClick={() => onSelect(item)}
+                className="group w-[42vw] shrink-0 cursor-pointer snap-start scroll-ml-5 rounded-xlarge text-left text-sm leading-5 sm:w-auto"
               >
-                <Image
-                  src={item.image}
-                  alt=""
-                  fill
-                  sizes="(max-width: 760px) 100vw, 1000px"
-                  className="object-cover"
-                  style={{ objectPosition: item.focus }}
-                />
-                <span className={`${styles.laneName} text-base font-medium text-white`}>{item.name}</span>
+                <span className="relative block aspect-[16/10] overflow-hidden rounded-xlarge bg-surface-raised">
+                  <Image
+                    src={item.image}
+                    alt=""
+                    fill
+                    sizes="(max-width: 640px) 42vw, 24vw"
+                    className="object-cover opacity-50 transition-opacity duration-500 group-hover:opacity-80 group-aria-pressed:opacity-100"
+                    style={{ objectPosition: item.focus }}
+                  />
+                </span>
+                <span className="mt-3 block text-subtle transition-colors group-hover:text-default group-aria-pressed:text-default sm:text-base">
+                  {item.name}
+                </span>
+                <span className="block text-subtlest">{formatPrice(item.price)}</span>
               </button>
             ))}
           </div>
 
-          <div className={`${card} mt-3 flex flex-wrap items-start justify-between gap-x-12 gap-y-6 p-4 sm:p-6`}>
-            <div className="flex-[1_1_320px]">
-              <ul className="mb-3 flex gap-2 text-xs font-medium">
-                {[car.brand, car.type].map((tag) => (
-                  <li key={tag} className="rounded-small bg-neutral px-2 py-1 text-subtle">
-                    {tag}
-                  </li>
-                ))}
-              </ul>
-              <h3
-                key={car.id}
-                className={`${styles.wide} ${styles.swap} mb-1 text-2xl font-[653] leading-tight`}
-              >
-                {car.name}
-              </h3>
-              <Odometer
-                value={car.price}
-                className="text-[clamp(1.75rem,3vw,2.5rem)] font-[653]"
-              />
-              <div className="mt-5 flex flex-wrap gap-2">
-                <a
-                  href="#contact"
-                  className={button.primary}
-                >
-                  Book a test drive
-                  <ArrowRight className={buttonArrow} />
-                </a>
-                <button
-                  type="button"
-                  aria-pressed={isSaved}
-                  aria-label={`Save ${car.name}`}
-                  onClick={() =>
-                    setSaved((ids) =>
-                      ids.includes(car.id) ? ids.filter((id) => id !== car.id) : [...ids, car.id]
-                    )
-                  }
-                  className={button.default}
-                >
-                  <motion.span
-                    key={`${car.id}-${isSaved}`}
-                    initial={isSaved ? { scale: 0.5 } : false}
-                    animate={{ scale: 1 }}
-                    transition={{ type: "spring", stiffness: 500, damping: 14 }}
-                  >
-                    <Heart className={`h-4 w-4 ${isSaved ? "fill-icon-brand text-icon-brand" : ""}`} />
-                  </motion.span>
-                  {isSaved ? "Saved" : "Save"}
-                </button>
-              </div>
-            </div>
-
-            <dl key={car.id} className="grid flex-[1_1_520px] gap-x-8 text-sm sm:grid-cols-2">
+          <div className="mt-14 grid gap-x-16 gap-y-10 lg:mt-20 lg:grid-cols-[1fr_auto] lg:items-end">
+            <dl key={car.id} className="grid grid-cols-2 gap-x-8 gap-y-8 sm:grid-cols-3">
               {car.specs.map((spec, i) => (
                 <div
                   key={spec.label}
-                  className="flex justify-between gap-4 border-b border-line py-3"
+                  className={styles.swap}
+                  style={{ "--i": i } as CSSProperties}
                 >
-                  <dt className="text-subtle">{spec.label}</dt>
-                  <dd
-                    className={`${styles.swap} text-right font-medium`}
-                    style={{ "--i": i } as CSSProperties}
-                  >
-                    {spec.value}
-                  </dd>
+                  <dt className="text-sm text-subtle">{spec.label}</dt>
+                  <dd className="mt-1 text-lg leading-snug sm:text-[22px]">{spec.value}</dd>
                 </div>
               ))}
             </dl>
+            <div className="flex items-center gap-6">
+              <a href="#contact" className={button.solid}>
+                Book a test drive
+              </a>
+              <button
+                type="button"
+                aria-pressed={isSaved}
+                aria-label={`Save ${car.name}`}
+                onClick={() =>
+                  setSaved((ids) =>
+                    ids.includes(car.id) ? ids.filter((id) => id !== car.id) : [...ids, car.id]
+                  )
+                }
+                className={`${button.text} text-base`}
+              >
+                <Heart
+                  aria-hidden="true"
+                  className={`h-4 w-4 transition-colors ${isSaved ? "fill-icon-brand text-icon-brand" : ""}`}
+                />
+                {isSaved ? "Saved" : "Save"}
+              </button>
+            </div>
           </div>
         </>
       )}

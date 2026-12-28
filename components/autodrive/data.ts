@@ -138,6 +138,9 @@ export function formatPrice(price: number) {
   return `₱${price.toLocaleString("en-US")}`;
 }
 
+export const EMAIL = "hello@autodrive.ph";
+export const PHONE = { label: "+63 917 123 4567", href: "tel:+639171234567" };
+
 export const SECTIONS = [
   { id: "inventory", label: "Inventory" },
   { id: "services", label: "Services" },

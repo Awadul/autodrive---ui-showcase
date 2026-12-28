@@ -1,19 +1,53 @@
-.wide {
-  font-variation-settings: "wdth" var(--wdth, 118);
+/* ---------- Hero ---------- */
+.hero {
+  --frame-height: max(100svh, 600px);
+  height: var(--frame-height);
+}
+.heroFrame {
+  /* Oversized and pinned bottom left, which moves the car up and to the right
+     and leaves the floor free for the headline. */
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: calc(1.12 * max(100%, var(--frame-height) * 16 / 9));
+  aspect-ratio: 16 / 9;
+}
+.heroShade {
+  background: linear-gradient(
+    to bottom,
+    rgb(8 9 11 / 0.55),
+    transparent 22%,
+    transparent 52%,
+    rgb(8 9 11 / 0.62) 82%,
+    var(--ds-surface-sunken)
+  );
+}
+/* Upright screens: the car fills the upper part, the copy sits on the floor below. */
+@media (max-aspect-ratio: 1 / 1) {
+  .heroFrame {
+    top: 0;
+    bottom: auto;
+    left: 50%;
+    width: calc(var(--frame-height) * 0.7 * 16 / 9);
+    translate: -45% 0;
+  }
+  .heroShade {
+    background: linear-gradient(
+      to bottom,
+      rgb(8 9 11 / 0.5),
+      transparent 20%,
+      transparent 42%,
+      var(--ds-surface-sunken) 70%
+    );
+  }
 }
 
 /* ---------- Hero lights ---------- */
 .photo,
-.lamp,
-.line {
+.lamp {
   transition:
     filter 0.5s,
-    opacity 0.3s,
-    font-variation-settings 0.6s cubic-bezier(0.5, 0, 0.8, 0.3);
-}
-.line {
-  display: block;
-  font-variation-settings: "wdth" 125;
+    opacity 0.3s;
 }
 .on .photo {
   animation: ignite 2.2s cubic-bezier(0.3, 0, 0.2, 1) backwards;
@@ -21,14 +55,11 @@
 .on .lamp {
   animation: lamp 2.2s ease-out backwards;
 }
-.on .line {
-  animation: stretch 1.4s cubic-bezier(0.16, 1, 0.3, 1) 0.55s backwards;
-}
-.on .line + .line {
-  animation-delay: 0.7s;
+.line {
+  animation: rise 1s cubic-bezier(0.16, 1, 0.3, 1) 0.5s backwards;
 }
 .late {
-  animation: rise 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.9s backwards;
+  animation: rise 1s cubic-bezier(0.16, 1, 0.3, 1) 0.65s backwards;
 }
 /* The entrance waits behind the opening film (introGate.ts). */
 :global(html[data-intro="play"]) :is(.photo, .lamp, .line, .late) {
@@ -39,10 +70,6 @@
 }
 .off .lamp {
   opacity: 0;
-}
-.off .line {
-  font-variation-settings: "wdth" 62;
-  opacity: 0.6;
 }
 
 @keyframes ignite {
@@ -72,12 +99,6 @@
     opacity: 1;
   }
 }
-@keyframes stretch {
-  from {
-    font-variation-settings: "wdth" 62;
-    opacity: 0;
-  }
-}
 @keyframes rise {
   from {
     opacity: 0;
@@ -85,62 +106,20 @@
   }
 }
 
-/* ---------- Showroom lanes ---------- */
-.lanes {
-  display: flex;
-  height: 560px;
-  margin: 0 -4px;
-}
-.lane {
-  position: relative;
-  flex: 1 1 0px;
-  min-width: 0;
-  min-height: 0;
-  margin: 4px;
-  overflow: hidden;
-  border-radius: var(--ds-radius-large);
-  background: var(--ds-surface-raised);
-  cursor: pointer;
+/* ---------- Showroom stage ---------- */
+.shot {
+  opacity: 0;
+  transform: scale(1.04);
   transition:
-    flex-grow 0.75s cubic-bezier(0.22, 1, 0.36, 1),
-    margin 0.75s cubic-bezier(0.22, 1, 0.36, 1),
-    opacity 0.35s;
+    opacity 0.7s ease,
+    transform 1.4s cubic-bezier(0.16, 1, 0.3, 1);
 }
-.lane img {
-  filter: brightness(0.42);
-  transform: scale(1.07);
-  transition:
-    filter 0.5s,
-    transform 1s cubic-bezier(0.22, 1, 0.36, 1);
-}
-.lane:hover img {
-  filter: brightness(0.75);
-}
-.lane[aria-pressed="true"] {
-  flex-grow: 7.4;
-  cursor: default;
-}
-.lane[aria-pressed="true"] img {
-  filter: none;
+.shot[data-active="true"] {
+  opacity: 1;
   transform: none;
 }
-.lane:disabled {
-  flex-grow: 0.0001;
-  margin: 0;
-  opacity: 0;
-}
-.laneName {
-  position: absolute;
-  left: 16px;
-  bottom: 16px;
-  writing-mode: vertical-rl;
-  transform: rotate(180deg);
-  white-space: nowrap;
-  text-shadow: 0 1px 8px #000;
-  transition: opacity 0.3s;
-}
-.lane[aria-pressed="true"] .laneName {
-  opacity: 0;
+.stageShade {
+  background: linear-gradient(to bottom, transparent 45%, rgb(8 9 11 / 0.86));
 }
 
 /* Replays because the parent is re-keyed when its content changes. */
@@ -168,29 +147,24 @@
 }
 
 .shade {
-  background: linear-gradient(to bottom, transparent 25%, color-mix(in srgb, var(--ds-surface-sunken) 94%, transparent) 74%);
+  background: linear-gradient(
+    to bottom,
+    var(--ds-surface-sunken),
+    transparent 24%,
+    transparent 40%,
+    color-mix(in srgb, var(--ds-surface-sunken) 90%, transparent) 78%,
+    var(--ds-surface-sunken)
+  );
 }
 
-@media (max-width: 760px) {
-  /* The headline reflows on phones, so it rises instead of stretching. */
-  .on .line {
-    animation-name: rise;
-  }
-  .lanes {
-    flex-direction: column;
-    height: 640px;
-    margin: -4px 0;
-  }
-  .lane {
-    margin: 4px 0;
-  }
-  .laneName {
-    writing-mode: horizontal-tb;
-    transform: none;
-  }
-  .shade {
-    background: linear-gradient(to bottom, transparent 12%, color-mix(in srgb, var(--ds-surface-sunken) 88%, transparent) 46%, var(--ds-surface-sunken));
-  }
+.closing {
+  background: linear-gradient(
+    to bottom,
+    var(--ds-surface-sunken),
+    transparent 28%,
+    rgb(8 9 11 / 0.35) 60%,
+    var(--ds-surface-sunken)
+  );
 }
 
 @media (prefers-reduced-motion: reduce) {

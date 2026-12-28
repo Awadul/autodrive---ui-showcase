@@ -2,8 +2,11 @@
  * Atlassian Design System tokens (the subset this site uses), dark by default.
  * [data-theme="light"] switches any subtree to the light values.
  *
- * One deliberate override: the "brand" and "selected" roles use the ADS red
- * ramp instead of Atlassian blue, because red is AutoDrive's own colour.
+ * Two deliberate overrides:
+ * - "brand" and "selected" use the ADS red ramp instead of Atlassian blue,
+ *   because red is AutoDrive's own colour.
+ * - dark surfaces are near-black instead of ADS charcoal, so the page carries
+ *   on from the opening film and the car photos stand out.
  */
 :root {
   color-scheme: dark;
@@ -12,18 +15,19 @@
   --ds-radius-medium: 0.375rem;
   --ds-radius-large: 0.5rem;
   --ds-radius-xlarge: 0.75rem;
+  --ds-radius-xxlarge: 1.5rem;
 
-  --ds-surface: #1f1f21;
-  --ds-surface-raised: #242528;
-  --ds-surface-raised-hovered: #2b2c2f;
-  --ds-surface-overlay: #2b2c2f;
-  --ds-surface-sunken: #18191a;
+  --ds-surface: #0f1012;
+  --ds-surface-raised: #16181b;
+  --ds-surface-raised-hovered: #1e2024;
+  --ds-surface-overlay: #1a1c20;
+  --ds-surface-sunken: #0a0b0d;
   --ds-shadow-raised: 0px 1px 1px #01040480, 0px 0px 1px #01040480;
   --ds-shadow-overlay: 0px 0px 0px 1px #bdbdbd1f, 0px 8px 12px #0104045c, 0px 0px 1px 1px #01040480;
   --ds-blanket: #10121499;
 
-  --ds-text: #cecfd2;
-  --ds-text-subtle: #a9abaf;
+  --ds-text: #e4e6ea;
+  --ds-text-subtle: #adb1b8;
   --ds-text-subtlest: #96999e;
   --ds-text-brand: #fd9891;
   --ds-icon-subtle: #a9abaf;
@@ -36,12 +40,18 @@
   --ds-border-focused: #8fb8f6;
   --ds-border-selected: #f15b50;
 
-  --ds-background-input: #242528;
-  --ds-background-input-hovered: #2b2c2f;
+  --ds-background-input: #16181b;
+  --ds-background-input-hovered: #1e2024;
   --ds-background-neutral: #ceced912;
   --ds-background-neutral-hovered: #e3e4f21f;
   --ds-background-neutral-pressed: #e5e9f640;
-  --ds-background-brand-subtlest: #42221f;
+  /* Frosted fill for controls; pair with a backdrop blur. */
+  --ds-background-glass: rgb(156 156 159 / 0.26);
+  --ds-background-glass-hovered: rgb(156 156 159 / 0.42);
+  --ds-background-inverse: #f4f5f7;
+  --ds-background-inverse-hovered: #ffffff;
+  --ds-text-inverse: #0a0b0d;
+  --ds-background-brand-subtlest: #331614;
   --ds-background-brand-subtle: #ae2e24;
   /* White text on these passes AA (5.1:1 and up). */
   --ds-background-brand-bold: #c9372c;

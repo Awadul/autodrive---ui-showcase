@@ -35,6 +35,12 @@
   --radius-medium: var(--ds-radius-medium);
   --radius-large: var(--ds-radius-large);
   --radius-xlarge: var(--ds-radius-xlarge);
+  --radius-xxlarge: var(--ds-radius-xxlarge);
+  --color-glass: var(--ds-background-glass);
+  --color-glass-hovered: var(--ds-background-glass-hovered);
+  --color-inverse: var(--ds-background-inverse);
+  --color-inverse-hovered: var(--ds-background-inverse-hovered);
+  --color-on-inverse: var(--ds-text-inverse);
   --shadow-raised: var(--ds-shadow-raised);
   --shadow-overlay: var(--ds-shadow-overlay);
 }

@@ -3,8 +3,8 @@
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "framer-motion";
 import { Menu, X } from "lucide-react";
-import { SECTIONS } from "./data";
-import { container } from "./ui";
+import { EMAIL, PHONE, SECTIONS } from "./data";
+import { button, container } from "./ui";
 
 /** The last section whose top has passed the upper part of the viewport. */
 function currentSection() {
@@ -37,8 +37,22 @@ export function SiteHeader() {
       setMenuOpen(false);
       menuButtonRef.current?.focus();
     }
+    // The menu covers the page, so nothing behind it may scroll or take focus.
+    const page = document.querySelectorAll<HTMLElement>("main, footer");
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    page.forEach((el) => (el.inert = true));
+    // Turning a tablet or widening the window brings back the full navigation.
+    const desktop = window.matchMedia("(min-width: 48rem)");
+    const close = () => setMenuOpen(false);
+    desktop.addEventListener("change", close);
     document.addEventListener("keydown", onKeyDown);
-    return () => document.removeEventListener("keydown", onKeyDown);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      page.forEach((el) => (el.inert = false));
+      desktop.removeEventListener("change", close);
+      document.removeEventListener("keydown", onKeyDown);
+    };
   }, [menuOpen]);
 
   return (
@@ -46,31 +60,31 @@ export function SiteHeader() {
       {/* Frosted glass. 85% is the clearest fill that keeps the links at AA over white. */}
       <div
         aria-hidden="true"
-        className={`absolute inset-0 border-b border-line backdrop-blur-xl backdrop-saturate-150 transition-[opacity,background-color] duration-300 ${
-          menuOpen ? "bg-surface" : scrolled ? "bg-surface/85" : "bg-surface/85 opacity-0"
+        className={`absolute inset-0 border-b backdrop-blur-xl backdrop-saturate-150 transition-[opacity,background-color] duration-300 ${
+          menuOpen ? "border-transparent bg-surface-sunken" : scrolled ? "border-line bg-surface/85" : "border-line bg-surface/85 opacity-0"
         }`}
       />
       <div className={`${container} relative flex h-16 items-center justify-between gap-6`}>
-        <a href="#home" className="py-2 text-[22px] font-extrabold [font-variation-settings:'wdth'_125]">
+        <a href="#home" className="py-2 text-[22px] font-medium tracking-[0.01em] text-white">
           Auto<span className="text-icon-brand">Drive</span>
         </a>
 
-        <nav aria-label="Main" className="-mr-3 hidden gap-1 text-sm font-medium md:flex">
+        <nav aria-label="Main" className="-mr-3 hidden gap-1 text-[15px] md:flex">
           {SECTIONS.map(({ id, label }) => (
             <a
               key={id}
               href={`#${id}`}
               aria-current={active === id ? "location" : undefined}
-              className={`relative rounded-medium px-3 py-2.5 transition-colors hover:bg-neutral hover:text-default ${
-                active === id ? "text-default" : scrolled ? "text-subtle" : "text-default"
+              className={`relative px-3 py-2.5 transition-colors hover:text-white ${
+                active === id ? "text-white" : scrolled ? "text-subtle" : "text-white/85"
               }`}
             >
               {label}
               {active === id && (
                 <motion.span
                   layoutId="active-section"
-                  className="absolute inset-x-3 bottom-1 h-0.5 rounded-full bg-line-selected"
-                  transition={{ type: "spring", stiffness: 420, damping: 36 }}
+                  className="absolute inset-x-3 bottom-1.5 h-px bg-current"
+                  transition={{ type: "spring", stiffness: 420, damping: 40 }}
                 />
               )}
             </a>
@@ -92,25 +106,18 @@ export function SiteHeader() {
 
       <AnimatePresence>
         {menuOpen && (
-          <>
-            <motion.div
-              key="backdrop"
-              aria-hidden="true"
-              className="fixed inset-0 top-16 -z-10 bg-blanket md:hidden"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              onClick={() => setMenuOpen(false)}
-            />
-            <motion.nav
-              key="menu"
-              id="mobile-menu"
+          <motion.div
+            key="menu"
+            id="mobile-menu"
+            className="absolute inset-x-0 top-full flex h-[calc(100dvh-4rem)] flex-col overflow-y-auto overscroll-contain bg-surface-sunken [scrollbar-width:none] md:hidden"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2 }}
+          >
+            <nav
               aria-label="Mobile"
-              className="absolute inset-x-0 top-full flex flex-col gap-1 bg-surface px-2 pb-4 pt-2 shadow-overlay sm:px-4 md:hidden"
-              initial={{ opacity: 0, clipPath: "inset(0 0 100% 0)" }}
-              animate={{ opacity: 1, clipPath: "inset(0 0 0% 0)" }}
-              exit={{ opacity: 0, clipPath: "inset(0 0 100% 0)" }}
-              transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+              className="flex flex-1 flex-col items-start px-5 pt-[clamp(1rem,5dvh,3rem)] sm:px-8 [@media(max-height:500px)]:grid [@media(max-height:500px)]:grid-cols-2 [@media(max-height:500px)]:content-start [@media(max-height:500px)]:pt-2"
             >
               {SECTIONS.map(({ id, label }, i) => (
                 <motion.a
@@ -118,18 +125,34 @@ export function SiteHeader() {
                   href={`#${id}`}
                   onClick={() => setMenuOpen(false)}
                   aria-current={active === id ? "location" : undefined}
-                  className={`rounded-medium px-3 py-3 text-base font-medium transition-colors hover:bg-neutral ${
-                    active === id ? "bg-brand-subtlest text-brand" : ""
+                  className={`w-full py-[clamp(0.5rem,1.6dvh,0.875rem)] text-[clamp(1.75rem,8vw,2.25rem)] leading-tight transition-colors [@media(max-height:500px)]:text-2xl ${
+                    active === id ? "text-white" : "text-subtle active:text-white"
                   }`}
-                  initial={{ opacity: 0, y: 14 }}
+                  initial={{ opacity: 0, y: 16 }}
                   animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.06 + i * 0.04, duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+                  transition={{ delay: 0.04 + i * 0.04, duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
                 >
                   {label}
                 </motion.a>
               ))}
-            </motion.nav>
-          </>
+            </nav>
+            <motion.div
+              className="flex items-center gap-6 px-5 pb-[max(1.5rem,env(safe-area-inset-bottom))] pt-4 sm:px-8 [@media(max-height:500px)]:pb-4"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ delay: 0.3, duration: 0.4 }}
+            >
+              <a href="#contact" onClick={() => setMenuOpen(false)} className={button.glassSmall}>
+                Book a test drive
+              </a>
+              <a href={PHONE.href} aria-label={`Call ${PHONE.label}`} className={button.text}>
+                Call
+              </a>
+              <a href={`mailto:${EMAIL}`} aria-label={`Email ${EMAIL}`} className={button.text}>
+                Email
+              </a>
+            </motion.div>
+          </motion.div>
         )}
       </AnimatePresence>
     </header>

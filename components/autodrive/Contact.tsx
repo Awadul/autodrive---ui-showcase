@@ -1,47 +1,51 @@
-import { ArrowRight, Mail, MapPin, Phone } from "lucide-react";
-import type { Car } from "./data";
-import { button, buttonArrow, card, container, sectionHeading } from "./ui";
+import Image from "next/image";
+import { EMAIL, PHONE, type Car } from "./data";
+import { button, container, display } from "./ui";
 import styles from "./autodrive.module.css";
 
-const EMAIL = "hello@autodrive.ph";
-const ROW = "flex min-h-14 items-center gap-3 px-4 py-3 sm:px-6";
-const ICON = "h-5 w-5 shrink-0 text-icon-brand";
+const LINK = "w-fit py-1 transition-colors hover:text-white";
 
 export function Contact({ car }: { car: Car }) {
   const subject = encodeURIComponent(`Test drive: ${car.name}`);
   return (
-    <section id="contact" className="bg-brand-subtlest">
-      <div className={`${container} grid items-center gap-x-16 gap-y-8 py-20 lg:grid-cols-[1.5fr_1fr]`}>
+    <section
+      id="contact"
+      className="relative flex min-h-[max(92svh,620px)] flex-col justify-end overflow-hidden"
+    >
+      {/* The opening film's first frame: the garage with the lights off again. */}
+      <Image
+        src="/images/autodrive/intro-poster.webp"
+        alt=""
+        fill
+        sizes="(max-aspect-ratio: 16/9) 164vh, 100vw"
+        className="object-cover object-[45%_50%]"
+      />
+      <div aria-hidden="true" className={`${styles.closing} absolute inset-0`} />
+      <div className={`${container} relative flex flex-wrap items-end justify-between gap-x-16 gap-y-10 pb-16 pt-32 lg:pb-24`}>
         <div>
-          <h2 data-reveal="wide" className={`${styles.wide} ${sectionHeading} mb-3`}>
+          <h2 data-reveal="rise" className={`${display} max-w-[11em] text-white`}>
             Ready to find your dream car?
           </h2>
-          <p className="max-w-[34em]">
+          <p className="mt-5 max-w-[34em] text-lg leading-relaxed">
             Talk to our team today and book a test drive at our Makati showroom.
           </p>
-          <a href={`mailto:${EMAIL}?subject=${subject}`} className={`${button.primary} mt-6`}>
+          <a href={`mailto:${EMAIL}?subject=${subject}`} className={`${button.glass} mt-8`}>
             <span>
               Book the{" "}
               <span key={car.id} className={`${styles.swap} inline-block`}>
                 {car.name}
               </span>
             </span>
-            <ArrowRight aria-hidden="true" className={buttonArrow} />
           </a>
         </div>
-        <address className={`${card} flex flex-col divide-y divide-line overflow-hidden font-medium not-italic`}>
-          <a href="tel:+639171234567" className={`${ROW} -outline-offset-2 transition-colors hover:bg-surface-raised-hovered`}>
-            <Phone aria-hidden="true" className={ICON} />
-            +63 917 123 4567
+        <address className="flex flex-col text-lg not-italic">
+          <a href={PHONE.href} className={LINK}>
+            {PHONE.label}
           </a>
-          <a href={`mailto:${EMAIL}`} className={`${ROW} -outline-offset-2 transition-colors hover:bg-surface-raised-hovered`}>
-            <Mail aria-hidden="true" className={ICON} />
+          <a href={`mailto:${EMAIL}`} className={LINK}>
             {EMAIL}
           </a>
-          <span className={ROW}>
-            <MapPin aria-hidden="true" className={ICON} />
-            Makati, Philippines
-          </span>
+          <span className="py-1 text-subtle">Makati, Philippines</span>
         </address>
       </div>
     </section>
