@@ -45,12 +45,12 @@ export function Contact({ car }: { car: Car }) {
         </div>
       </div>
       <div aria-hidden="true" className={`${styles.heroShade} absolute inset-0`} />
-      <div className={`${container} relative flex flex-wrap items-end justify-between gap-x-16 gap-y-10 pb-16 lg:pb-14`}>
+      <div className={`${container} relative flex flex-wrap items-end justify-between gap-x-10 gap-y-10 pb-16 lg:pb-14`}>
         <div>
           <h2 data-reveal="rise" className={`${display} max-w-[11em] text-white`}>
             The last switch is yours
           </h2>
-          <p className="mt-5 max-w-[34em] text-lg leading-relaxed">
+          <p className="mt-5 max-w-[27em] text-lg leading-relaxed">
             Booking opens an email to the person who made this site. Ask about the car, or about
             the work.
           </p>
