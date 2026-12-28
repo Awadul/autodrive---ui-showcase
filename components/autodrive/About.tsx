@@ -25,7 +25,7 @@ function CountUp({ value, decimals, suffix }: { value: number; decimals: number;
       if (!entry.isIntersecting) return;
       observer.disconnect();
       controls = animate(0, value, {
-        duration: 1.4,
+        duration: 0.5,
         ease: [0.16, 1, 0.3, 1],
         onUpdate: (latest) => {
           el.textContent = latest.toFixed(decimals) + suffix;

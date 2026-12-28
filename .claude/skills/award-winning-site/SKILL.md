@@ -1,6 +1,6 @@
 ---
 name: award-winning-site
-description: Designs, redesigns and critiques marketing, product and portfolio websites to the standard Awwwards juries score, using rules measured on Porsche, BMW, Rolex, Casio, Apple, Nike, NVIDIA, Cadillac and past Site of the Year winners. Use when asked for an award-winning, Awwwards-level, premium or luxury site, when a page looks generic, cartoonish, stretched or cluttered, or when a site needs scoring before launch.
+description: Designs, redesigns and critiques marketing, product and portfolio websites to the standard Awwwards juries score, using rules measured on Porsche, BMW, Rolex, Casio and Fortune 500 sites, plus the score sheets of 71 Awwwards winners. Use when asked for an award-winning, Awwwards-level, premium or luxury site, when a page looks generic, cartoonish, stretched or cluttered, or when a site needs scoring before launch.
 ---
 
 # Award-winning site
@@ -25,9 +25,22 @@ Read it when you need a number, or when a rule here is questioned.
 | Creativity | 20% | One memorable idea, carried through the whole page |
 | Content | 10% | Real words and real pictures |
 
-An Honorable Mention needs 6.5. The three winners checked scored 7.5 to 8.2.
-All three scored lower on usability than on design, so usability is where a
-careful build can gain on them.
+Targets, from the score sheets of 71 winners:
+
+| Level | Overall score |
+|---|---|
+| Honorable Mention | 6.5 or more (official) |
+| Site of the Day | 7.26 to 7.79 across 40 recent winners |
+| Site of the Year | 7.52 to 8.40 across all 31 listed, middle score 7.96 |
+
+What separates the best from the rest:
+
+- **Design makes about half the difference.** Site of the Year winners lead on
+  design and creativity by about 0.7 points and on content by about 0.65.
+- **Usability is the entry ticket.** The lead there is only 0.25. A usable site
+  does not win by being usable, but a careless one gives points away.
+- **Usability is the weak spot.** All 31 scored lower on it than on design. Judges
+  forgive some friction for a great idea. Do not count on that.
 
 ## Step 1: Find the idea before the layout
 
@@ -36,6 +49,9 @@ subject itself. Examples:
 
 - A racing driver's face shows through his own helmet (Lando Norris).
 - A company called Igloo is an igloo you explore (Igloo Inc).
+- A dog-care site you enter by bouncing a ball, led by one huge shaggy dog
+  (Don't Board Me).
+- A small planet where you deliver the post (Messenger).
 - A car showroom where you switch the lights on and off (AutoDrive).
 
 Test it:
@@ -44,18 +60,25 @@ Test it:
 2. Can a visitor see or do it within five seconds?
 3. Can it return at least twice, for example in the opening, a transition and the ending?
 
-"Smooth animations", "dark and premium" and "3D" are techniques, not ideas.
+"Smooth animations", "dark and premium" and "3D" are techniques, not ideas. Most
+winners do use them: 25 of 31 are tagged 3D or WebGL. The other six suggest it is
+not required. Choose 3D only when the idea needs it and the phone can run it.
+
+Keep the frame familiar while the idea is new. In studies, people judge a page's
+looks within 50ms and prefer simple pages that resemble what they expect. Be
+original in the subject, and ordinary in where the menu, price and button are.
 
 ## Step 2: Check the pictures
 
-Image quality sets the ceiling. Every brand studied leads with one excellent
+Image quality sets the ceiling. Most brands studied lead with one excellent
 picture, and layout cannot rescue a poor one.
 
 - Look at every image at full size before designing around it.
 - A set must match in light, angle, distance and background. If it does not, say
   so plainly and early: replacing it will improve the site more than layout can.
 - Pictures must show what their label says.
-- Generated media must look photographed. If it looks like a cartoon, cut it.
+- Commit to one visual world. Illustration can win when it *is* the idea. A
+  cartoonish clip beside real photographs only looks like a mistake.
 - Ask before spending the user's credits, and keep required photo credits.
 
 ## Step 3: Fix the rules
@@ -98,14 +121,20 @@ Decide these once, put them in tokens, and use nothing else.
 
 - Every movement explains something, answers an action, or is the idea itself.
   If removing it loses nothing, remove it.
-- Small interface changes: 200 to 350ms. Entrances: 600 to 1000ms, a fade with a
-  rise of about 24px. Ease out, with no bounce on a premium brand.
+- Small interface changes: 200 to 350ms, easing out.
+- Content that appears on scroll: 100 to 400ms, never above 500ms, and once only.
+  Slower fades get scrolled past. On a phone, prefer none.
+- Only the opening of the hero, or the signature moment, may take longer.
+- No bounce on a premium brand.
 - One signature moment per page. Everything else stays quiet around it.
 - An opening film needs a skip button, plays once per visit, never blocks a deep
   link, and gives way if the video stalls.
 - Animate `transform` and `opacity`. Pause what is off screen.
-- Honour `prefers-reduced-motion`. Anything that moves by itself gets a pause button.
-- Never take over the scroll speed or trap the visitor in a section.
+- Honour `prefers-reduced-motion`. Anything that moves by itself for more than
+  five seconds needs a pause button.
+- Leave scrolling alone. If a scene must follow the scroll, keep it short, below
+  the first screen, moving in the direction of the scroll, and free of reading.
+- Carousels: five slides or fewer, and no automatic advance on a phone.
 
 ## Step 5: Design the phone separately
 
@@ -135,33 +164,37 @@ reading the code. For each screen ask:
 5. With the logo hidden, would you know whose site this is?
 
 Score the four criteria out of 10, giving a reason for each. Fix the lowest
-first. Below 8 on any of them means another round. Your own score is a guide,
-not a prediction, and should be reported that way.
+first. Judge strictly: 7.4 is already a typical Site of the Day, so a 9 needs a
+reason a stranger would accept. Your own score is a guide, not a prediction, and
+should be reported that way.
 
 ## Step 8: Prove it works
 
 - [ ] No sideways scroll at 320, 390, 820, 1440 and 2560px
 - [ ] Text contrast 4.5:1, or 3:1 for large text, including over photos
 - [ ] Everything works by keyboard, focus is visible, Escape closes overlays
-- [ ] Largest image appears within 2.5s and nothing jumps while loading
+- [ ] For 75% of visits: main content within 2.5s (LCP), response to input within
+      200ms (INP), layout shift 0.1 or less (CLS)
 - [ ] Reduced motion, slow video and blocked video all leave a usable page
 - [ ] Headings in order, alt text, page title, description and share image
 - [ ] No console errors, and the production build passes
 - [ ] Tested on a real phone and in Safari, or reported as untested
 
 Developer juries also score semantics, animation, accessibility, performance,
-responsive design and markup. Winners score lowest on semantics, accessibility
-and markup, and those cost care rather than talent.
+responsive design and markup. Winners score highest on animation (middle score
+8.6) and lowest on accessibility (7.0) and markup (7.2). Those two cost care
+rather than talent, so they are the easiest points to win back.
 
 ## Stop signs
 
 Each of these came from a real site or a real correction:
 
 - Stretched or extra-wide lettering, and buttons far wider than their label
+- Slow fades that hold back text the visitor is trying to read
 - An intro that looks like a cartoon next to real photographs
 - A scroll-progress line under the header
 - A phone menu that scrolls, or whose contact buttons shout louder than its links
-- Carousels with ten or more slides: nobody reaches the tenth
+- Carousels with more than five slides
 - Location, cookie and survey pop-ups stacked over the first screen
 - A loader that shows nothing useful for many seconds
 
