@@ -98,8 +98,8 @@
   min-height: 0;
   margin: 4px;
   overflow: hidden;
-  border-radius: 4px;
-  background: #16181d;
+  border-radius: var(--ds-radius-large);
+  background: var(--ds-surface-raised);
   cursor: pointer;
   transition:
     flex-grow 0.75s cubic-bezier(0.22, 1, 0.36, 1),
@@ -168,7 +168,7 @@
 }
 
 .shade {
-  background: linear-gradient(to bottom, rgb(8 9 11 / 0) 25%, rgb(8 9 11 / 0.93) 74%);
+  background: linear-gradient(to bottom, transparent 25%, color-mix(in srgb, var(--ds-surface-sunken) 94%, transparent) 74%);
 }
 
 @media (max-width: 760px) {
@@ -189,7 +189,7 @@
     transform: none;
   }
   .shade {
-    background: linear-gradient(to bottom, rgb(8 9 11 / 0) 12%, rgb(8 9 11 / 0.86) 46%, #08090b);
+    background: linear-gradient(to bottom, transparent 12%, color-mix(in srgb, var(--ds-surface-sunken) 88%, transparent) 46%, var(--ds-surface-sunken));
   }
 }
 

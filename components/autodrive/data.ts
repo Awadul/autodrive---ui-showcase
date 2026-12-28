@@ -103,9 +103,9 @@ export const CARS: Car[] = [
   },
 ];
 
-export const ALL_BRANDS = "All Brands";
-export const ALL_TYPES = "All Types";
-export const ANY_PRICE = "Any Price";
+export const ALL_BRANDS = "All brands";
+export const ALL_TYPES = "All types";
+export const ANY_PRICE = "Any price";
 
 export const BRANDS = [ALL_BRANDS, ...new Set(CARS.map((car) => car.brand))];
 export const TYPES = [ALL_TYPES, ...new Set(CARS.map((car) => car.type))];

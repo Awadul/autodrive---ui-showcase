@@ -1,12 +1,47 @@
 @import "tailwindcss";
+@import "./tokens.css";
 
-:root {
-  color-scheme: dark;
+/* Token roles as utilities: bg-surface-raised, text-subtle, rounded-medium... */
+@theme inline {
+  --color-surface: var(--ds-surface);
+  --color-surface-raised: var(--ds-surface-raised);
+  --color-surface-raised-hovered: var(--ds-surface-raised-hovered);
+  --color-surface-overlay: var(--ds-surface-overlay);
+  --color-surface-sunken: var(--ds-surface-sunken);
+  --color-blanket: var(--ds-blanket);
+  --color-default: var(--ds-text);
+  --color-subtle: var(--ds-text-subtle);
+  --color-subtlest: var(--ds-text-subtlest);
+  --color-brand: var(--ds-text-brand);
+  --color-link: var(--ds-link);
+  --color-icon-subtle: var(--ds-icon-subtle);
+  --color-icon-brand: var(--ds-icon-brand);
+  --color-line: var(--ds-border);
+  --color-line-input: var(--ds-border-input);
+  --color-line-bold: var(--ds-border-bold);
+  --color-line-selected: var(--ds-border-selected);
+  --color-input: var(--ds-background-input);
+  --color-input-hovered: var(--ds-background-input-hovered);
+  --color-neutral: var(--ds-background-neutral);
+  --color-neutral-hovered: var(--ds-background-neutral-hovered);
+  --color-neutral-pressed: var(--ds-background-neutral-pressed);
+  --color-brand-subtlest: var(--ds-background-brand-subtlest);
+  --color-brand-subtle: var(--ds-background-brand-subtle);
+  --color-brand-bold: var(--ds-background-brand-bold);
+  --color-brand-bold-hovered: var(--ds-background-brand-bold-hovered);
+  --color-brand-bold-pressed: var(--ds-background-brand-bold-pressed);
+  --color-on-brand: var(--ds-text-on-brand);
+  --radius-small: var(--ds-radius-small);
+  --radius-medium: var(--ds-radius-medium);
+  --radius-large: var(--ds-radius-large);
+  --radius-xlarge: var(--ds-radius-xlarge);
+  --shadow-raised: var(--ds-shadow-raised);
+  --shadow-overlay: var(--ds-shadow-overlay);
 }
 
 body {
-  background: #08090b;
-  color: #eef0f3;
+  background: var(--ds-surface-sunken);
+  color: var(--ds-text);
 }
 
 /* In-page links glide to their section. */
@@ -17,6 +52,6 @@ body {
 }
 
 :focus-visible {
-  outline: 2px solid #ff5a63;
-  outline-offset: 3px;
+  outline: 2px solid var(--ds-border-focused);
+  outline-offset: 2px;
 }

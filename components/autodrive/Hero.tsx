@@ -4,6 +4,7 @@ import { useRef, useState, type PointerEvent, type RefObject } from "react";
 import Image from "next/image";
 import { motion, useMotionValue, useScroll, useSpring, useTransform } from "framer-motion";
 import { ArrowRight, Play } from "lucide-react";
+import { button, buttonArrow, container } from "./ui";
 import styles from "./autodrive.module.css";
 
 const DRIFT = { stiffness: 60, damping: 18 };
@@ -76,15 +77,15 @@ export function Hero({
               }}
             />
           </motion.div>
-          <div className="absolute -inset-x-[2%] -bottom-[3%] top-0 bg-[linear-gradient(to_bottom,rgb(8_9_11/.72),transparent_40%,transparent_64%,#08090b_95%)]" />
+          <div className="absolute -inset-x-[2%] -bottom-[3%] top-0 bg-[linear-gradient(to_bottom,rgb(8_9_11/.72),transparent_40%,transparent_60%,var(--ds-surface-sunken)_95%)]" />
         </motion.div>
       </div>
 
       <motion.div
-        className={`${styles.parallax} relative mx-auto flex w-full max-w-[1440px] flex-1 flex-col px-5 pb-10 lg:px-12`}
+        className={`${styles.parallax} ${container} relative flex flex-1 flex-col pb-10`}
         style={{ y: copyY, opacity: copyOpacity }}
       >
-        <h1 className="mt-[clamp(14px,1.8vw,30px)] text-[clamp(min(8.6vw,2.3rem),6.9vw,7rem)] font-[750] leading-[.98] tracking-[-0.025em]">
+        <h1 className="mt-[clamp(14px,1.8vw,30px)] text-[clamp(min(8.6vw,2.3rem),6vw,6rem)] font-[653] leading-none text-white tracking-[-0.025em]">
           <span className={styles.line}>Luxury cars for a</span>
           <span className={styles.line}>better tomorrow</span>
         </h1>
@@ -92,23 +93,23 @@ export function Hero({
         <div
           className={`${styles.late} mt-auto flex flex-wrap items-end justify-between gap-x-10 gap-y-6`}
         >
-          <p className="max-w-[25em] text-lg text-pretty">
+          <p className="max-w-[28em] text-base text-pretty">
             Explore our premium collection of cars and experience unmatched performance, comfort and
             style.
           </p>
-          <div className="flex flex-wrap items-center gap-4">
+          <div className="flex flex-wrap items-center gap-3">
             <a
               href="#inventory"
-              className="group inline-flex min-h-14 items-center gap-3 rounded bg-[#d01823] px-6 font-semibold transition-[background-color,scale] hover:bg-[#b3121c] active:scale-[.97]"
+              className={button.primary}
             >
               Browse inventory
-              <ArrowRight className="h-5 w-5 transition-transform duration-300 group-hover:translate-x-1.5" />
+              <ArrowRight className={buttonArrow} />
             </a>
             <button
               ref={watchButtonRef}
               type="button"
               onClick={onWatch}
-              className="inline-flex min-h-14 cursor-pointer items-center gap-3 rounded border border-white/45 bg-black/50 px-5 font-semibold transition-[background-color,scale] hover:bg-white/15 active:scale-[.97]"
+              className={button.onPhoto}
             >
               <Play className="h-4 w-4 fill-current" />
               Watch video
@@ -118,11 +119,11 @@ export function Hero({
               aria-pressed={lit}
               aria-label="Showroom lights"
               onClick={() => setLit((on) => !on)}
-              className="flex h-[88px] w-[88px] cursor-pointer flex-col items-center justify-center gap-1.5 rounded-full border-[5px] border-[#30343a] bg-[#131519] text-[13px] font-semibold leading-tight transition-[scale,border-color] hover:border-[#4a5059] active:scale-95"
+              className="flex h-20 w-20 cursor-pointer flex-col items-center justify-center gap-1.5 rounded-full border-4 border-line bg-surface-raised bg-clip-padding text-xs font-medium leading-tight transition-[scale,border-color] hover:border-line-bold active:scale-95"
             >
               <span
                 aria-hidden="true"
-                className={`h-1 w-6 rounded-sm transition-colors ${lit ? "bg-[#ff3a45]" : "bg-[#5b616b]"}`}
+                className={`h-1 w-6 rounded-sm transition-colors ${lit ? "bg-icon-brand" : "bg-line-bold"}`}
               />
               <span>
                 Lights

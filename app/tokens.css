@@ -1,0 +1,80 @@
+/*
+ * Atlassian Design System tokens (the subset this site uses), dark by default.
+ * [data-theme="light"] switches any subtree to the light values.
+ *
+ * One deliberate override: the "brand" and "selected" roles use the ADS red
+ * ramp instead of Atlassian blue, because red is AutoDrive's own colour.
+ */
+:root {
+  color-scheme: dark;
+
+  --ds-radius-small: 0.25rem;
+  --ds-radius-medium: 0.375rem;
+  --ds-radius-large: 0.5rem;
+  --ds-radius-xlarge: 0.75rem;
+
+  --ds-surface: #1f1f21;
+  --ds-surface-raised: #242528;
+  --ds-surface-raised-hovered: #2b2c2f;
+  --ds-surface-overlay: #2b2c2f;
+  --ds-surface-sunken: #18191a;
+  --ds-shadow-raised: 0px 1px 1px #01040480, 0px 0px 1px #01040480;
+  --ds-shadow-overlay: 0px 0px 0px 1px #bdbdbd1f, 0px 8px 12px #0104045c, 0px 0px 1px 1px #01040480;
+  --ds-blanket: #10121499;
+
+  --ds-text: #cecfd2;
+  --ds-text-subtle: #a9abaf;
+  --ds-text-subtlest: #96999e;
+  --ds-text-brand: #fd9891;
+  --ds-icon-subtle: #a9abaf;
+  --ds-icon-brand: #f15b50;
+  --ds-link: #8fb8f6;
+
+  --ds-border: #e3e4f21f;
+  --ds-border-input: #7e8188;
+  --ds-border-bold: #7e8188;
+  --ds-border-focused: #8fb8f6;
+  --ds-border-selected: #f15b50;
+
+  --ds-background-input: #242528;
+  --ds-background-input-hovered: #2b2c2f;
+  --ds-background-neutral: #ceced912;
+  --ds-background-neutral-hovered: #e3e4f21f;
+  --ds-background-neutral-pressed: #e5e9f640;
+  --ds-background-brand-subtlest: #42221f;
+  --ds-background-brand-subtle: #ae2e24;
+  /* White text on these passes AA (5.1:1 and up). */
+  --ds-background-brand-bold: #c9372c;
+  --ds-background-brand-bold-hovered: #ae2e24;
+  --ds-background-brand-bold-pressed: #872821;
+  --ds-text-on-brand: #ffffff;
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+
+  --ds-surface: #ffffff;
+  --ds-surface-raised: #ffffff;
+  --ds-surface-raised-hovered: #f0f1f2;
+  --ds-surface-overlay: #ffffff;
+  --ds-surface-sunken: #f8f8f8;
+  --ds-shadow-raised: 0px 1px 1px #1e1f2140, 0px 0px 1px #1e1f214f;
+
+  --ds-text: #292a2e;
+  --ds-text-subtle: #505258;
+  --ds-text-subtlest: #6b6e76;
+  --ds-text-brand: #ae2e24;
+  --ds-icon-subtle: #505258;
+  --ds-icon-brand: #c9372c;
+  --ds-link: #1868db;
+
+  --ds-border: #0b120e24;
+  --ds-border-input: #8c8f97;
+  --ds-border-bold: #7d818a;
+  --ds-border-focused: #4688ec;
+  --ds-border-selected: #c9372c;
+
+  --ds-background-neutral: #0515240f;
+  --ds-background-neutral-hovered: #0b120e24;
+  --ds-background-neutral-pressed: #080f214a;
+}

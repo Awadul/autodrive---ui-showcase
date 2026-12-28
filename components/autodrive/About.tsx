@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import Image from "next/image";
 import { animate, motion, useScroll, useTransform } from "framer-motion";
+import { card, container, sectionHeading } from "./ui";
 import styles from "./autodrive.module.css";
 
 const STATS = [
@@ -55,10 +56,10 @@ export function About() {
   const y = useTransform(scrollYProgress, [0, 1], ["-7%", "7%"]);
 
   return (
-    <section id="about" className="mx-auto max-w-[1440px] px-5 py-24 lg:px-12 lg:py-[120px]">
-      <div className="grid items-center gap-x-[72px] gap-y-10 lg:grid-cols-[1.35fr_1fr]">
+    <section id="about" className={`${container} py-20`}>
+      <div className="grid items-center gap-x-16 gap-y-10 lg:grid-cols-[1.35fr_1fr]">
         <div ref={frameRef}>
-          <div data-reveal="door" className="relative aspect-[16/10] overflow-hidden rounded">
+          <div data-reveal="door" className="relative aspect-[16/10] overflow-hidden rounded-large">
             <motion.div className={`${styles.parallax} absolute -inset-y-[8%] inset-x-0`} style={{ y }}>
               <Image
                 src="/images/autodrive/interior.jpg"
@@ -73,23 +74,23 @@ export function About() {
         <div>
           <h2
             data-reveal="wide"
-            className={`${styles.wide} mb-5 text-[clamp(2rem,3.5vw,3.2rem)] font-bold leading-[1.04] tracking-[-0.02em]`}
+            className={`${styles.wide} ${sectionHeading} mb-4`}
           >
             More than just a dealership
           </h2>
-          <p className="text-pretty text-[#ccd1d8]">
+          <p className="max-w-[65ch] text-pretty text-subtle">
             At AutoDrive, we take the stress out of choosing your next car. Our specialists match
             you with the right vehicle, handle the paperwork and offer hassle-free financing that
             fits your budget.
           </p>
         </div>
       </div>
-      <dl className="mt-16 grid gap-8 sm:grid-cols-3">
+      <dl className="mt-10 grid gap-3 sm:grid-cols-3">
         {STATS.map(({ label, ...stat }) => (
-          <div key={label} className="flex flex-col-reverse">
-            <dt className="text-[#b4bac3]">{label}</dt>
+          <div key={label} className={`${card} flex flex-col-reverse justify-end gap-1 p-4 sm:p-6`}>
+            <dt className="text-sm text-subtle">{label}</dt>
             <dd
-              className={`${styles.wide} text-[clamp(3rem,6vw,5.5rem)] font-bold leading-[1.1] tabular-nums`}
+              className={`${styles.wide} text-[clamp(2rem,3.4vw,3rem)] font-[653] leading-[1.1] tabular-nums`}
             >
               <CountUp {...stat} />
             </dd>

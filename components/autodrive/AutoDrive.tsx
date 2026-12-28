@@ -13,6 +13,8 @@ import { About } from "./About";
 import { Testimonials } from "./Testimonials";
 import { Contact } from "./Contact";
 import { VideoModal } from "./VideoModal";
+import { SmartLink } from "./SmartLink";
+import { button, container } from "./ui";
 import styles from "./autodrive.module.css";
 
 export function AutoDrive() {
@@ -31,7 +33,7 @@ export function AutoDrive() {
       <div
         ref={rootRef}
         inert={videoOpen}
-        className={`${styles.root} overflow-x-clip bg-[#08090b] text-[17px] leading-[1.55] text-[#eef0f3]`}
+        className={`${styles.root} overflow-x-clip bg-surface-sunken text-base leading-6 text-default`}
       >
         <SiteHeader />
         <main>
@@ -42,37 +44,30 @@ export function AutoDrive() {
           <Testimonials />
           <Contact car={car} />
         </main>
-        <footer className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-x-8 gap-y-2 px-5 py-6 text-[15px] text-[#b4bac3] lg:px-12">
+        <footer className={`${container} flex flex-wrap items-center justify-between gap-x-8 gap-y-2 py-6 text-sm text-subtle`}>
           <span>© 2026 AutoDrive. All rights reserved.</span>
-          <div className="flex gap-6">
+          <div className="-mx-4 flex gap-1">
             <button
               type="button"
               onClick={replayIntro}
-              className="cursor-pointer py-2.5 transition-colors hover:text-[#ff5a63] motion-reduce:hidden"
+              className={`${button.subtle} text-sm motion-reduce:hidden`}
             >
               Replay intro
             </button>
-            <a href="#home" className="py-2.5 text-white transition-colors hover:text-[#ff5a63]">
+            <a href="#home" className={`${button.subtle} text-sm`}>
               Back to top
             </a>
           </div>
           <details className="basis-full">
-            <summary className="w-fit cursor-pointer py-2.5 transition-colors hover:text-white">
+            <summary className="w-fit cursor-pointer py-2.5 font-medium transition-colors hover:text-default">
               Photo credits
             </summary>
-            <ul className="flex flex-col gap-1.5 pb-2 pt-1">
+            <ul className="flex flex-col gap-3 pb-2 pt-2">
               {CARS.map(({ id, name, credit }) => (
                 <li key={id}>
-                  <a href={credit.source} className="underline underline-offset-4 hover:text-white">
-                    {name}
-                  </a>{" "}
-                  by {credit.by},{" "}
-                  <a
-                    href={credit.licenceUrl}
-                    className="underline underline-offset-4 hover:text-white"
-                  >
-                    {credit.licence}
-                  </a>
+                  <SmartLink href={credit.source} title={name} source="Wikimedia Commons" icon="image" />{" "}
+                  by {credit.by}, licence{" "}
+                  <SmartLink href={credit.licenceUrl} title={credit.licence} />
                 </li>
               ))}
               <li>Cropped, extended and colour-adjusted. Edited versions carry the same licence.</li>

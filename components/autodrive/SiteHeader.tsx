@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useMotionValueEvent, useScroll, useSpring } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import { SECTIONS } from "./data";
+import { container } from "./ui";
 
 /** The last section whose top has passed the upper part of the viewport. */
 function currentSection() {
@@ -42,33 +43,33 @@ export function SiteHeader() {
   }, [menuOpen]);
 
   return (
-    <header className="fixed inset-x-0 top-0 z-40 text-white">
+    <header className="fixed inset-x-0 top-0 z-40 text-default">
       <div
         aria-hidden="true"
-        className={`absolute inset-0 bg-[#08090b] transition-opacity duration-300 ${
+        className={`absolute inset-0 border-b border-line bg-surface transition-opacity duration-300 ${
           scrolled || menuOpen ? "opacity-100" : "opacity-0"
         }`}
       />
-      <div className="relative mx-auto flex h-16 max-w-[1440px] items-center justify-between gap-6 px-5 lg:px-12">
+      <div className={`${container} relative flex h-16 items-center justify-between gap-6`}>
         <a href="#home" className="py-2 text-[22px] font-extrabold [font-variation-settings:'wdth'_125]">
-          Auto<span className="text-[#ff4650]">Drive</span>
+          Auto<span className="text-icon-brand">Drive</span>
         </a>
 
-        <nav aria-label="Main" className="hidden gap-8 text-[15px] font-medium md:flex">
+        <nav aria-label="Main" className="-mr-3 hidden gap-1 text-sm font-medium md:flex">
           {SECTIONS.map(({ id, label }) => (
             <a
               key={id}
               href={`#${id}`}
               aria-current={active === id ? "location" : undefined}
-              className={`relative py-3 transition-colors hover:text-white ${
-                active === id ? "text-white" : "text-white/75"
+              className={`relative rounded-medium px-3 py-2.5 transition-colors hover:bg-neutral hover:text-default ${
+                active === id ? "text-default" : scrolled ? "text-subtle" : "text-default"
               }`}
             >
               {label}
               {active === id && (
                 <motion.span
                   layoutId="active-section"
-                  className="absolute inset-x-0 bottom-1 h-[3px] bg-[#ff2f3b]"
+                  className="absolute inset-x-3 bottom-1 h-0.5 rounded-full bg-line-selected"
                   transition={{ type: "spring", stiffness: 420, damping: 36 }}
                 />
               )}
@@ -83,15 +84,16 @@ export function SiteHeader() {
           aria-controls="mobile-menu"
           aria-label={menuOpen ? "Close menu" : "Open menu"}
           onClick={() => setMenuOpen((open) => !open)}
-          className="-mr-3 grid h-11 w-11 place-items-center md:hidden"
+          className="-mr-2.5 grid h-11 w-11 cursor-pointer place-items-center rounded-medium transition-colors hover:bg-neutral md:hidden"
         >
           {menuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
         </button>
       </div>
 
+      {/* Reading progress: a quiet hint, so it stays well below the brand red. */}
       <motion.div
         aria-hidden="true"
-        className="absolute inset-x-0 bottom-0 h-0.5 origin-left bg-[#ff2f3b]"
+        className="absolute inset-x-0 bottom-0 h-0.5 origin-left bg-brand-subtle/55"
         style={{ scaleX: progress }}
       />
 
@@ -101,7 +103,7 @@ export function SiteHeader() {
             <motion.div
               key="backdrop"
               aria-hidden="true"
-              className="fixed inset-0 top-16 -z-10 bg-black/60 md:hidden"
+              className="fixed inset-0 top-16 -z-10 bg-blanket md:hidden"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
@@ -111,7 +113,7 @@ export function SiteHeader() {
               key="menu"
               id="mobile-menu"
               aria-label="Mobile"
-              className="absolute inset-x-0 top-full flex flex-col bg-[#08090b] px-5 pb-6 pt-2 md:hidden"
+              className="absolute inset-x-0 top-full flex flex-col gap-1 bg-surface px-2 pb-4 pt-2 shadow-overlay sm:px-4 md:hidden"
               initial={{ opacity: 0, clipPath: "inset(0 0 100% 0)" }}
               animate={{ opacity: 1, clipPath: "inset(0 0 0% 0)" }}
               exit={{ opacity: 0, clipPath: "inset(0 0 100% 0)" }}
@@ -123,8 +125,8 @@ export function SiteHeader() {
                   href={`#${id}`}
                   onClick={() => setMenuOpen(false)}
                   aria-current={active === id ? "location" : undefined}
-                  className={`border-b border-white/15 py-4 text-2xl font-semibold ${
-                    active === id ? "text-[#ff5a63]" : ""
+                  className={`rounded-medium px-3 py-3 text-base font-medium transition-colors hover:bg-neutral ${
+                    active === id ? "bg-brand-subtlest text-brand" : ""
                   }`}
                   initial={{ opacity: 0, y: 14 }}
                   animate={{ opacity: 1, y: 0 }}
