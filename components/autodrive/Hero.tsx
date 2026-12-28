@@ -108,7 +108,11 @@ export function Hero({
         <LightSwitch
           lit={lit}
           label="Garage lights"
-          onChange={setLit}
+          onChange={(on) => {
+            // From now on the lights answer the switch, flicker included.
+            delete document.documentElement.dataset.film;
+            setLit(on);
+          }}
           className={`${styles.late} absolute bottom-11 right-5 sm:right-8 lg:bottom-[3.75rem] lg:right-16`}
         />
       </motion.div>

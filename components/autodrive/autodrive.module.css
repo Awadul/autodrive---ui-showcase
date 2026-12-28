@@ -69,6 +69,10 @@
 .late {
   animation: rise 1s cubic-bezier(0.16, 1, 0.3, 1) 0.65s backwards;
 }
+/* The film ended on a lit garage: go straight on from there. Hero.tsx clears this. */
+:global(html[data-film="lit"]) :is(.photo, .lamp) {
+  animation: none;
+}
 /* The entrance waits behind the opening film (introGate.ts). */
 :global(html[data-intro="play"]) :is(.photo, .lamp, .line, .late) {
   animation-play-state: paused;

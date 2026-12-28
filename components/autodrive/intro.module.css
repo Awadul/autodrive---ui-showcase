@@ -1,5 +1,5 @@
 /*
- * Opening film: headlights flash, engine starts, car drives out of the garage.
+ * Opening film: the garage wakes, the headlights strike, and the film becomes the page.
  * introGate.ts explains the data-intro states; Intro.tsx decides when it ends.
  */
 .intro {
@@ -28,17 +28,10 @@
   background: url("/images/autodrive/intro-poster.webp") 50% / cover;
   object-fit: cover;
 }
-/* Upright screens: keep the whole car in view and let the garage fade to black. */
-@media (max-aspect-ratio: 1 / 1) {
-  .film {
-    position: absolute;
-    top: 47%;
-    height: min(100%, 107vw);
-    background-position: 47%;
-    object-position: 47%;
-    translate: 0 -50%;
-    mask-image: linear-gradient(transparent, #000 18%, #000 80%, transparent);
-  }
+.camera {
+  transform: scale(1.3);
+  transform-origin: 40% 57%;
+  will-change: transform;
 }
 
 .skip {
