@@ -43,10 +43,11 @@ export function SiteHeader() {
 
   return (
     <header className="fixed inset-x-0 top-0 z-40 text-default">
+      {/* Frosted glass. 85% is the clearest fill that keeps the links at AA over white. */}
       <div
         aria-hidden="true"
-        className={`absolute inset-0 border-b border-line bg-surface transition-opacity duration-300 ${
-          scrolled || menuOpen ? "opacity-100" : "opacity-0"
+        className={`absolute inset-0 border-b border-line backdrop-blur-xl backdrop-saturate-150 transition-[opacity,background-color] duration-300 ${
+          menuOpen ? "bg-surface" : scrolled ? "bg-surface/85" : "bg-surface/85 opacity-0"
         }`}
       />
       <div className={`${container} relative flex h-16 items-center justify-between gap-6`}>
