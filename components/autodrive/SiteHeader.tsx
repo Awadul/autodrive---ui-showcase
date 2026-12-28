@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { AnimatePresence, motion, useMotionValueEvent, useScroll, useSpring } from "framer-motion";
+import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import { SECTIONS } from "./data";
 import { container } from "./ui";
@@ -23,8 +23,7 @@ export function SiteHeader() {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
-  const { scrollY, scrollYProgress } = useScroll();
-  const progress = useSpring(scrollYProgress, { stiffness: 220, damping: 40, restDelta: 0.001 });
+  const { scrollY } = useScroll();
 
   useMotionValueEvent(scrollY, "change", (y) => {
     setScrolled(y > 24);
@@ -89,13 +88,6 @@ export function SiteHeader() {
           {menuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
         </button>
       </div>
-
-      {/* Reading progress: a quiet hint, so it stays well below the brand red. */}
-      <motion.div
-        aria-hidden="true"
-        className="absolute inset-x-0 bottom-0 h-0.5 origin-left bg-brand-subtle/55"
-        style={{ scaleX: progress }}
-      />
 
       <AnimatePresence>
         {menuOpen && (
