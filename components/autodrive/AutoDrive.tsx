@@ -8,6 +8,7 @@ import { Intro, replayIntro } from "./Intro";
 import { SiteHeader } from "./SiteHeader";
 import { Hero } from "./Hero";
 import { Showroom } from "./Showroom";
+import { Beam } from "./Beam";
 import { Services } from "./Services";
 import { About } from "./About";
 import { Making } from "./Making";
@@ -39,6 +40,7 @@ export function AutoDrive() {
         <main>
           <Hero onWatch={() => setVideoOpen(true)} watchButtonRef={watchButtonRef} />
           <Showroom car={car} onSelect={setCar} />
+          <Beam />
           <Services />
           <About />
           <Making />
