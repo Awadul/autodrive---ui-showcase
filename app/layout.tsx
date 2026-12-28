@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Archivo } from "next/font/google";
+import { INTRO_GATE } from "@/components/autodrive/introGate";
 import "./globals.css";
 
 const archivo = Archivo({
@@ -22,7 +23,10 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" data-scroll-behavior="smooth" suppressHydrationWarning={true}>
-      <body className={`${archivo.className} antialiased`}>{children}</body>
+      <body className={`${archivo.className} antialiased`}>
+        <script dangerouslySetInnerHTML={{ __html: INTRO_GATE }} />
+        {children}
+      </body>
     </html>
   );
 }

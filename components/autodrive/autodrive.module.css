@@ -15,20 +15,27 @@
   display: block;
   font-variation-settings: "wdth" 125;
 }
+/* On a first visit the entrance waits for the opening scene (intro.module.css). */
+.on {
+  --intro: 2.35s;
+}
+:global(html[data-intro]) .on {
+  --intro: 0s;
+}
 .on .photo {
-  animation: ignite 2.2s cubic-bezier(0.3, 0, 0.2, 1) backwards;
+  animation: ignite 2.2s cubic-bezier(0.3, 0, 0.2, 1) var(--intro) backwards;
 }
 .on .lamp {
-  animation: lamp 2.2s ease-out backwards;
+  animation: lamp 2.2s ease-out var(--intro) backwards;
 }
 .on .line {
-  animation: stretch 1.4s cubic-bezier(0.16, 1, 0.3, 1) 0.55s backwards;
+  animation: stretch 1.4s cubic-bezier(0.16, 1, 0.3, 1) calc(var(--intro) + 0.55s) backwards;
 }
 .on .line + .line {
-  animation-delay: 0.7s;
+  animation-delay: calc(var(--intro) + 0.7s);
 }
 .late {
-  animation: rise 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.9s backwards;
+  animation: rise 0.8s cubic-bezier(0.16, 1, 0.3, 1) calc(var(--intro, 0s) + 0.9s) backwards;
 }
 .off .photo {
   filter: brightness(0.07) saturate(0.4);

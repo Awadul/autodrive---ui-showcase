@@ -4,6 +4,7 @@ import { useCallback, useRef, useState } from "react";
 import { AnimatePresence, MotionConfig } from "framer-motion";
 import { CARS } from "./data";
 import { useReveals } from "./useReveals";
+import { Intro, replayIntro } from "./Intro";
 import { SiteHeader } from "./SiteHeader";
 import { Hero } from "./Hero";
 import { Showroom } from "./Showroom";
@@ -26,6 +27,7 @@ export function AutoDrive() {
 
   return (
     <MotionConfig reducedMotion="user">
+      <Intro />
       <div
         ref={rootRef}
         inert={videoOpen}
@@ -42,9 +44,18 @@ export function AutoDrive() {
         </main>
         <footer className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-x-8 gap-y-2 px-5 py-6 text-[15px] text-[#b4bac3] lg:px-12">
           <span>© 2026 AutoDrive. All rights reserved.</span>
-          <a href="#home" className="py-2.5 text-white transition-colors hover:text-[#ff5a63]">
-            Back to top
-          </a>
+          <div className="flex gap-6">
+            <button
+              type="button"
+              onClick={replayIntro}
+              className="cursor-pointer py-2.5 transition-colors hover:text-[#ff5a63] motion-reduce:hidden"
+            >
+              Replay intro
+            </button>
+            <a href="#home" className="py-2.5 text-white transition-colors hover:text-[#ff5a63]">
+              Back to top
+            </a>
+          </div>
           <details className="basis-full">
             <summary className="w-fit cursor-pointer py-2.5 transition-colors hover:text-white">
               Photo credits

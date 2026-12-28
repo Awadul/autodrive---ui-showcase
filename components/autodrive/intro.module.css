@@ -1,0 +1,300 @@
+/*
+ * Opening scene. Runs entirely in CSS so it starts at first paint and always
+ * clears itself, even before (or without) JavaScript.
+ *
+ *   0.35s  headlights blink twice
+ *   1.20s  start button is pressed, engine cranks
+ *   1.65s  engine catches, lights come up, body idles
+ *   2.50s  car drives off, pulling the black curtain with it
+ *   3.60s  scene is gone
+ *
+ * <html data-intro="off">  never show it (seen already, deep link, reduced motion)
+ * <html data-intro="done"> finished or skipped
+ */
+.intro {
+  --scene: 3.6s;
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  overflow: hidden;
+  animation: gone 0s linear var(--scene) forwards;
+}
+:global(html[data-intro="off"]) .intro {
+  display: none;
+}
+:global(html[data-intro="done"]) .intro {
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.3s,
+    visibility 0s 0.3s;
+}
+@keyframes gone {
+  to {
+    visibility: hidden;
+  }
+}
+
+.curtain {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 140vw;
+  background: linear-gradient(to right, #040506 73%, transparent);
+  animation: pull 0.95s cubic-bezier(0.6, 0, 0.75, 0.75) 2.6s forwards;
+}
+@keyframes pull {
+  to {
+    transform: translateX(-142vw);
+  }
+}
+
+/* ---------- Car ---------- */
+.car {
+  position: absolute;
+  left: 50%;
+  top: 47%;
+  width: min(94vw, 125vh, 1400px);
+  aspect-ratio: 1430 / 630;
+  translate: -50% -50%;
+  transform-origin: 60% 90%;
+  animation: drive 1.35s 2.2s both;
+}
+/* Settles back on its springs, then leaves along the direction it faces. */
+@keyframes drive {
+  0% {
+    transform: none;
+    animation-timing-function: ease-out;
+  }
+  22% {
+    transform: translateX(0.9%) rotate(0.5deg);
+    animation-timing-function: cubic-bezier(0.6, 0, 0.85, 0.6);
+  }
+  100% {
+    transform: translate(-150vw, 9vh) scale(1.4) rotate(0.8deg);
+  }
+}
+
+.shake {
+  position: absolute;
+  inset: 0;
+  animation:
+    crank 0.09s linear 1.2s 5,
+    idle 0.11s linear 1.65s 9;
+}
+@keyframes crank {
+  25% {
+    transform: translate(0.18%, -0.35%) rotate(0.12deg);
+  }
+  75% {
+    transform: translate(-0.18%, 0.3%) rotate(-0.12deg);
+  }
+}
+@keyframes idle {
+  50% {
+    transform: translateY(-0.22%);
+  }
+}
+
+.body {
+  animation: body var(--scene) linear both;
+}
+@keyframes body {
+  0%,
+  9.7% {
+    filter: brightness(0.05);
+  }
+  10%,
+  15% {
+    filter: brightness(0.3);
+  }
+  16.5%,
+  19.4% {
+    filter: brightness(0.05);
+  }
+  19.7%,
+  25% {
+    filter: brightness(0.3);
+  }
+  26.5%,
+  33% {
+    filter: brightness(0.05);
+  }
+  36% {
+    filter: brightness(0.14);
+  }
+  45% {
+    filter: brightness(0.18);
+  }
+  48% {
+    filter: brightness(1.15);
+  }
+  58%,
+  100% {
+    filter: brightness(0.9);
+  }
+}
+
+/* The real lamps from the photo, kept bright while the body is still dark. */
+.lamps {
+  mask-image:
+    radial-gradient(13.5% 9% at 36% 50%, #000 62%, transparent),
+    radial-gradient(3.4% 9% at 7.3% 51%, #000 62%, transparent);
+}
+.lamps,
+.glow {
+  animation: lights var(--scene) linear both;
+}
+@keyframes lights {
+  0%,
+  9.7% {
+    opacity: 0;
+  }
+  10%,
+  15% {
+    opacity: 1;
+  }
+  16.5%,
+  19.4% {
+    opacity: 0;
+  }
+  19.7%,
+  25% {
+    opacity: 1;
+  }
+  26.5%,
+  33% {
+    opacity: 0;
+  }
+  /* Cranking drags the battery down. */
+  34% {
+    opacity: 0.5;
+  }
+  36.5% {
+    opacity: 0.15;
+  }
+  39% {
+    opacity: 0.55;
+  }
+  41.5% {
+    opacity: 0.2;
+  }
+  44% {
+    opacity: 0.6;
+  }
+  45% {
+    opacity: 0.3;
+  }
+  47%,
+  100% {
+    opacity: 1;
+  }
+}
+.glow {
+  position: absolute;
+  mix-blend-mode: screen;
+}
+
+/* ---------- Exhaust ---------- */
+.smoke {
+  position: absolute;
+  right: -4%;
+  bottom: 12%;
+  width: 24%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(255 120 125 / 0.34), rgb(200 205 215 / 0.14) 50%, transparent);
+  opacity: 0;
+  animation: smoke 1.3s ease-out 1.62s;
+}
+.smoke + .smoke {
+  animation-delay: 1.85s;
+}
+@keyframes smoke {
+  0% {
+    opacity: 0;
+    transform: scale(0.25);
+  }
+  25% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(45%, -38%) scale(1.7);
+  }
+}
+
+/* ---------- Start button ---------- */
+.start {
+  position: absolute;
+  bottom: clamp(28px, 7vh, 72px);
+  left: 50%;
+  display: grid;
+  width: 88px;
+  height: 88px;
+  place-content: center;
+  justify-items: center;
+  gap: 6px;
+  translate: -50%;
+  border: 5px solid #30343a;
+  border-radius: 50%;
+  background: #131519;
+  color: #eef0f3;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.15;
+  text-align: center;
+  animation:
+    press 0.4s ease-out 1.05s,
+    leave 0.35s ease-in 2.4s forwards;
+}
+.start::before {
+  content: "";
+  width: 24px;
+  height: 4px;
+  border-radius: 2px;
+  background: #5b616b;
+  animation: arm 0.1s linear 1.15s forwards;
+}
+@keyframes press {
+  40% {
+    scale: 0.86;
+    border-color: #ff3a45;
+  }
+}
+@keyframes arm {
+  to {
+    background: #ff3a45;
+    box-shadow: 0 0 14px 2px rgb(255 58 69 / 0.8);
+  }
+}
+@keyframes leave {
+  to {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+
+.skip {
+  position: absolute;
+  right: 20px;
+  top: 10px;
+  padding: 12px 4px;
+  color: #b4bac3;
+  font-size: 15px;
+  cursor: pointer;
+  animation: leave 0.35s ease-in 2.4s forwards;
+}
+.skip:hover {
+  color: #fff;
+}
+@media (min-width: 1024px) {
+  .skip {
+    right: 48px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro {
+    display: none;
+  }
+}
