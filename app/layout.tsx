@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Barlow } from "next/font/google";
+import { AUTHOR } from "@/components/autodrive/data";
 import { INTRO_GATE } from "@/components/autodrive/introGate";
 import "./globals.css";
 
@@ -13,9 +14,11 @@ const barlow = Barlow({
 });
 
 export const metadata: Metadata = {
-  title: "AutoDrive | Luxury cars in Makati",
+  title: "AutoDrive | Luxury cars in Islamabad",
   description:
-    "Explore our premium collection of cars and book a test drive at our Makati showroom.",
+    "Explore our premium collection of cars and book a test drive at our Islamabad showroom.",
+  authors: [AUTHOR],
+  creator: AUTHOR.name,
 };
 
 export default function RootLayout({

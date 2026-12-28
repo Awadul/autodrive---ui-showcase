@@ -1,6 +1,10 @@
 # AutoDrive
 
-A car dealership website with a scroll-driven, interactive showroom.
+A car dealership website with a scroll-driven, interactive showroom. It is a
+proof of work, not a real dealership.
+
+**Author:** Muhammad Awais Abdullah ([Awadul](https://github.com/Awadul)), Islamabad\
+**Contact:** awaisabdullahm@gmail.com
 
 Pulled from [ainergiz/design-inspirations](https://github.com/ainergiz/design-inspirations).
 

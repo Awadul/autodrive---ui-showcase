@@ -2,6 +2,7 @@
   "name": "ui-showcase",
   "version": "0.1.0",
   "private": true,
+  "author": "Muhammad Awais Abdullah (Awadul) <awaisabdullahm@gmail.com>",
   "scripts": {
     "dev": "next dev",
     "build": "next build",

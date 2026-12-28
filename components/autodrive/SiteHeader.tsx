@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "framer-motion";
 import { Menu, X } from "lucide-react";
-import { EMAIL, PHONE, SECTIONS } from "./data";
+import { EMAIL, SECTIONS } from "./data";
 import { button, container } from "./ui";
 
 /** The last section whose top has passed the upper part of the viewport. */
@@ -144,9 +144,6 @@ export function SiteHeader() {
             >
               <a href="#contact" onClick={() => setMenuOpen(false)} className={button.glassSmall}>
                 Book a test drive
-              </a>
-              <a href={PHONE.href} aria-label={`Call ${PHONE.label}`} className={button.text}>
-                Call
               </a>
               <a href={`mailto:${EMAIL}`} aria-label={`Email ${EMAIL}`} className={button.text}>
                 Email

@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { EMAIL, PHONE, type Car } from "./data";
+import { EMAIL, LOCATION, type Car } from "./data";
 import { button, container, display } from "./ui";
 import styles from "./autodrive.module.css";
 
@@ -27,7 +27,7 @@ export function Contact({ car }: { car: Car }) {
             Ready to find your dream car?
           </h2>
           <p className="mt-5 max-w-[34em] text-lg leading-relaxed">
-            Talk to our team today and book a test drive at our Makati showroom.
+            Talk to our team today and book a test drive at our Islamabad showroom.
           </p>
           <a href={`mailto:${EMAIL}?subject=${subject}`} className={`${button.glass} mt-8`}>
             <span>
@@ -39,13 +39,10 @@ export function Contact({ car }: { car: Car }) {
           </a>
         </div>
         <address className="flex flex-col text-lg not-italic">
-          <a href={PHONE.href} className={LINK}>
-            {PHONE.label}
-          </a>
           <a href={`mailto:${EMAIL}`} className={LINK}>
             {EMAIL}
           </a>
-          <span className="py-1 text-subtle">Makati, Philippines</span>
+          <span className="py-1 text-subtle">{LOCATION}</span>
         </address>
       </div>
     </section>

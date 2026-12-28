@@ -2,7 +2,7 @@
 
 import { useCallback, useRef, useState } from "react";
 import { AnimatePresence, MotionConfig } from "framer-motion";
-import { CARS } from "./data";
+import { AUTHOR, CARS } from "./data";
 import { useReveals } from "./useReveals";
 import { Intro, replayIntro } from "./Intro";
 import { SiteHeader } from "./SiteHeader";
@@ -45,7 +45,15 @@ export function AutoDrive() {
           <Contact car={car} />
         </main>
         <footer className={`${container} flex flex-wrap items-center justify-between gap-x-8 gap-y-2 py-8 text-sm text-subtle`}>
-          <span>© 2026 AutoDrive. All rights reserved.</span>
+          <p>
+            © 2026 AutoDrive. A proof-of-work website by{" "}
+            <a
+              href={AUTHOR.url}
+              className="text-default underline decoration-line-bold underline-offset-4 transition-colors hover:decoration-current"
+            >
+              {AUTHOR.name}
+            </a>
+          </p>
           <div className="flex gap-6">
             <button
               type="button"
