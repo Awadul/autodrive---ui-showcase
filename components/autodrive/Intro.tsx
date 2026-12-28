@@ -1,12 +1,13 @@
 "use client";
 
-import { useEffect } from "react";
-import Image from "next/image";
+import { useEffect, useRef } from "react";
 import { SEEN_KEY } from "./introGate";
 import styles from "./intro.module.css";
 
-/** The scene plus the hero's own entrance, which waits for it. */
-const SETTLED_MS = 6000;
+/** Seconds into the film when the car has all but left the frame. */
+const REVEAL_AT = 5.9;
+/** Give up if the film has not moved on for this long (slow network, blocked autoplay). */
+const STALL_MS = 3500;
 
 export function replayIntro() {
   try {
@@ -17,71 +18,54 @@ export function replayIntro() {
   location.reload();
 }
 
-const CAR = { src: "/images/autodrive/hero-car-cutout.webp", fill: true } as const;
-const SIZES = "(max-width: 1490px) 94vw, 1400px";
-
 export function Intro() {
+  const videoRef = useRef<HTMLVideoElement>(null);
+
   useEffect(() => {
     const root = document.documentElement;
-    if (root.dataset.intro) return;
+    const video = videoRef.current;
+    if (!video || root.dataset.intro !== "play") return;
     try {
       sessionStorage.setItem(SEEN_KEY, "1");
     } catch {}
 
-    // Any sign that the visitor wants to get on with it ends the scene.
+    // Any sign that the visitor wants to get on with it ends the film.
     const events = ["pointerdown", "keydown", "wheel", "touchmove"] as const;
     function finish() {
       root.dataset.intro = "done";
       cleanUp();
     }
     function cleanUp() {
-      clearTimeout(timer);
+      clearInterval(watch);
+      video!.removeEventListener("error", finish);
       for (const name of events) window.removeEventListener(name, finish);
     }
-    const timer = setTimeout(finish, SETTLED_MS);
+
+    let lastTime = 0;
+    let lastMoved = performance.now();
+    const watch = setInterval(() => {
+      const now = performance.now();
+      if (video.currentTime !== lastTime || document.hidden) {
+        lastTime = video.currentTime;
+        lastMoved = now;
+      }
+      if (lastTime >= REVEAL_AT || now - lastMoved > STALL_MS) finish();
+    }, 50);
+    video.addEventListener("error", finish);
     for (const name of events) window.addEventListener(name, finish, { passive: true });
+
+    // Set here, not in the markup, so visitors who skip the film never download it.
+    video.src = matchMedia("(max-width: 900px)").matches
+      ? "/images/autodrive/intro-small.mp4"
+      : "/images/autodrive/intro.mp4";
+    // A refused or interrupted play() is picked up by the stall check.
+    video.play().catch(() => {});
     return cleanUp;
   }, []);
 
   return (
     <div className={styles.intro}>
-      <div className={styles.curtain} />
-      <div aria-hidden="true" className={styles.car}>
-        <div className={styles.smoke} />
-        <div className={styles.smoke} />
-        <div className={styles.shake}>
-          <Image {...CAR} alt="" preload sizes={SIZES} className={styles.body} />
-          <Image {...CAR} alt="" preload sizes={SIZES} className={styles.lamps} />
-          <div
-            className={`${styles.glow} left-[10%] top-[4%] h-[92%] w-[56%]`}
-            style={{
-              background:
-                "radial-gradient(closest-side, rgb(225 238 255 / .8), rgb(190 215 255 / .2) 34%, transparent)",
-            }}
-          />
-          <div
-            className={`${styles.glow} left-[-10%] top-[14%] h-[74%] w-[34%]`}
-            style={{
-              background:
-                "radial-gradient(closest-side, rgb(225 238 255 / .7), rgb(190 215 255 / .18) 36%, transparent)",
-            }}
-          />
-          {/* Light thrown onto the floor ahead of the car */}
-          <div
-            className={`${styles.glow} left-[-34%] top-[74%] h-[46%] w-[92%]`}
-            style={{
-              background: "radial-gradient(closest-side, rgb(190 212 255 / .26), transparent)",
-            }}
-          />
-        </div>
-      </div>
-      <div aria-hidden="true" className={styles.start}>
-        <span>
-          Engine
-          <br />
-          start
-        </span>
-      </div>
+      <video ref={videoRef} muted playsInline aria-hidden="true" className={styles.film} />
       <button type="button" className={styles.skip}>
         Skip intro
       </button>
