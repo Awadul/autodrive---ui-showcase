@@ -7,6 +7,41 @@ const nextConfig: NextConfig = {
   },
   cacheComponents: true,
   partialPrefetching: true,
+  // AutoDrive used to live here before it became the front page.
+  async redirects() {
+    return [{ source: "/designs/autodrive", destination: "/", permanent: true }];
+  },
+  images: {
+    dangerouslyAllowSVG: true,
+    contentDispositionType: "attachment",
+    contentSecurityPolicy: "default-src 'self'; script-src 'none'; sandbox;",
+    remotePatterns: [
+      {
+        protocol: "https",
+        hostname: "uxwing.com",
+      },
+      {
+        protocol: "https",
+        hostname: "assets.stickpng.com",
+      },
+      {
+        protocol: "https",
+        hostname: "upload.wikimedia.org",
+      },
+      {
+        protocol: "https",
+        hostname: "unavatar.io",
+      },
+      {
+        protocol: "https",
+        hostname: "pbs.twimg.com",
+      },
+      {
+        protocol: "https",
+        hostname: "logo.clearbit.com",
+      },
+    ],
+  },
   turbopack: {
     rules: {
       "*.css": {

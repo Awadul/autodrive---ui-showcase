@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Skill example templates use placeholder identifiers.
+    ".claude/**",
   ]),
 ]);
 
