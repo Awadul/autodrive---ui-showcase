@@ -3,7 +3,7 @@ export const SEEN_KEY = "autodrive-intro";
 /** A film that has not started by now is skipped. Decided here rather than in
     Intro.tsx because on a slow phone that code may not have loaded yet. */
 const START_BY_MS = 2500;
-const POSTER = "/images/autodrive/intro-poster.webp";
+const POSTER = "/images/autodrive/arrival-poster.webp";
 
 /**
  * Runs before first paint (see app/layout.tsx) and decides whether the opening

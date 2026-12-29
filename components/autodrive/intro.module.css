@@ -1,5 +1,5 @@
 /*
- * Opening film: the garage wakes, the headlights strike, and the film becomes the page.
+ * Opening film: the car rolls in, stops in its spot, and the film becomes the page.
  * introGate.ts explains the data-intro states; Intro.tsx decides when it ends.
  */
 .intro {
@@ -25,13 +25,8 @@
 .film {
   width: 100%;
   height: 100%;
-  background: url("/images/autodrive/intro-poster.webp") 50% / cover;
+  background: url("/images/autodrive/arrival-poster.webp") 50% / cover;
   object-fit: cover;
-}
-.camera {
-  transform: scale(1.3);
-  transform-origin: 40% 57%;
-  will-change: transform;
 }
 
 .skip {

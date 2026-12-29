@@ -170,7 +170,7 @@ export const MAKING = [
   },
   {
     title: "The film",
-    text: "The opening is an AI-generated clip that begins from a single still of the garage. You can skip it. The website tour mixes more AI clips of the car with recordings of the real pages.",
+    text: "The opening is an AI-generated clip in which the car parks exactly where the page’s own photo has it. You can skip it. The website tour mixes more AI clips of the car with recordings of the real pages.",
   },
   {
     title: "The testing",

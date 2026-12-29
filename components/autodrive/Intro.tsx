@@ -5,15 +5,13 @@ import { SEEN_KEY } from "./introGate";
 import hero from "./autodrive.module.css";
 import styles from "./intro.module.css";
 
-/** Seconds into the film when the headlights have settled. The car has not moved yet, so
-    the film can dissolve into the hero photo, which is the same shot. */
-const REVEAL_AT = 2.1;
-/** From here on the film shows a lit garage, and the hero need not light up again. */
-const LIT_AT = 1.5;
+/** Seconds into the film when the car has rolled to its spot. The last frames settle into
+    the hero photo itself, so the film can dissolve into the page. */
+const REVEAL_AT = 2.9;
+/** From here on the car is nearly in place with its lights on, and the hero need not light up again. */
+const LIT_AT = 2;
 /** The dissolve in intro.module.css, after which the rest of the download is dropped. */
 const DISSOLVE_MS = 800;
-/** The camera starts close to the headlights and eases back into the hero framing. */
-const PULL_BACK: Keyframe[] = [{ transform: "scale(1.3)" }, { transform: "none" }];
 /** Give up if a started film has not moved on for this long (slow network, blocked autoplay). */
 const STALL_MS = 1500;
 
@@ -28,7 +26,6 @@ export function replayIntro() {
 
 export function Intro() {
   const videoRef = useRef<HTMLVideoElement>(null);
-  const cameraRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const root = document.documentElement;
@@ -51,17 +48,9 @@ export function Intro() {
       video!.removeAttribute("src");
       video!.load();
     }
-    function pullBack() {
-      cameraRef.current?.animate(PULL_BACK, {
-        duration: REVEAL_AT * 1000 + DISSOLVE_MS,
-        easing: "cubic-bezier(.3,0,.15,1)",
-        fill: "forwards",
-      });
-    }
     function cleanUp() {
       clearInterval(watch);
       video!.removeEventListener("error", finish);
-      video!.removeEventListener("playing", pullBack);
       for (const name of events) window.removeEventListener(name, finish);
     }
 
@@ -85,7 +74,6 @@ export function Intro() {
       if (lastTime >= REVEAL_AT || now - lastMoved > STALL_MS) finish();
     }, 50);
     video.addEventListener("error", finish);
-    video.addEventListener("playing", pullBack, { once: true });
     for (const name of events) window.addEventListener(name, finish, { passive: true });
 
     // Set here, not in the markup, so visitors who skip the film never download it.
@@ -102,7 +90,7 @@ export function Intro() {
       {/* The hero's own framing, so the last frame sits exactly over the photo below. */}
       <div aria-hidden="true" className={`${hero.hero} relative overflow-hidden`}>
         <div className={hero.heroFrame}>
-          <div ref={cameraRef} className={`${styles.camera} absolute -inset-[1.5%]`}>
+          <div className="absolute -inset-[1.5%]">
             <video ref={videoRef} muted playsInline className={styles.film} />
           </div>
         </div>
