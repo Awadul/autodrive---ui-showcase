@@ -25,32 +25,41 @@ export function replayIntro() {
 }
 
 export function Intro() {
-  const videoRef = useRef<HTMLVideoElement>(null);
+  const screenRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const root = document.documentElement;
-    const video = videoRef.current;
-    if (!video || root.dataset.intro !== "play") return;
+    const screen = screenRef.current;
+    if (!screen || root.dataset.intro !== "play") return;
     try {
       sessionStorage.setItem(SEEN_KEY, "1");
     } catch {}
 
+    // Made here, not in the markup: browser extensions add speed buttons beside a <video>
+    // before React starts, and React then rebuilds the page. It also means visitors who
+    // skip the film never download it.
+    const video = document.createElement("video");
+    video.muted = true;
+    video.playsInline = true;
+    video.className = styles.film;
+    screen.append(video);
+
     // Any sign that the visitor wants to get on with it ends the film.
     const events = ["pointerdown", "keydown", "wheel", "touchmove"] as const;
     function finish() {
-      if (video!.currentTime >= LIT_AT) root.dataset.film = "lit";
+      if (video.currentTime >= LIT_AT) root.dataset.film = "lit";
       root.dataset.intro = "done";
       cleanUp();
       setTimeout(dropFilm, DISSOLVE_MS);
     }
     function dropFilm() {
-      video!.pause();
-      video!.removeAttribute("src");
-      video!.load();
+      video.pause();
+      video.removeAttribute("src");
+      video.load();
     }
     function cleanUp() {
       clearInterval(watch);
-      video!.removeEventListener("error", finish);
+      video.removeEventListener("error", finish);
       for (const name of events) window.removeEventListener(name, finish);
     }
 
@@ -76,13 +85,16 @@ export function Intro() {
     video.addEventListener("error", finish);
     for (const name of events) window.addEventListener(name, finish, { passive: true });
 
-    // Set here, not in the markup, so visitors who skip the film never download it.
     video.src = matchMedia("(max-width: 900px)").matches
       ? "/images/autodrive/intro-small.mp4"
       : "/images/autodrive/intro.mp4";
     // A refused or interrupted play() is picked up by the stall check.
     video.play().catch(() => {});
-    return cleanUp;
+    return () => {
+      cleanUp();
+      dropFilm();
+      video.remove();
+    };
   }, []);
 
   return (
@@ -91,7 +103,7 @@ export function Intro() {
       <div aria-hidden="true" className={`${hero.hero} relative overflow-hidden`}>
         <div className={hero.heroFrame}>
           <div className="absolute -inset-[1.5%]">
-            <video ref={videoRef} muted playsInline className={styles.film} />
+            <div ref={screenRef} className={styles.film} />
           </div>
         </div>
         <div className={`${hero.heroShade} absolute inset-0`} />
