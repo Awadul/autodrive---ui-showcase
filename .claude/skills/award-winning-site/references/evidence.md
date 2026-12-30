@@ -245,13 +245,66 @@ after this test. **They have not been tested with separate helpers.** The limits
 who knew which three pages had no skill. Gaps this small can be chance. The clearest
 finding is what the pages had in common, not the second decimal.
 
+## Does the animation guide help? Test of 30 December 2026
+
+Eight builders worked separately on the bakery and freight briefs, each asked for
+"movement that makes the page memorable". Four had the skill with
+[animation.md](animation.md), four had it without. Labels were shuffled, and the pages
+were scored before the key was opened. All four with the guide opened it and its demos.
+Scores are in [../tests/2026-12-30-animation-scores.csv](../tests/2026-12-30-animation-scores.csv).
+
+| Brief | Overall without | Overall with | Motion without | Motion with |
+|---|---|---|---|---|
+| Bakery | 8.30 | 8.24 | 8.25 | 8.35 |
+| Freight | 8.16 | 8.29 | 8.10 | 8.70 |
+
+- **Result.** The rule set beforehand was: better motion and no lower overall score, in
+  both briefs. Motion passed. The bakery's overall score missed by 0.06, so the test
+  was not passed. Gaps this small could be chance.
+- **What the guide changed.** All four pages with it carry one object through the page,
+  though one bakery page without it does too.
+  Both freight pages turned the truck into a scroll journey past the depots. Without
+  it, both freight journeys stayed in the first screen.
+- **What it missed.** Both bakery pages with the guide draw their loaf in WebGL and stay
+  blank at first: 5.7 to 7.3 seconds for one, 1.8 to 5.0 for the other. The scores were
+  given before this was known and were left alone. The guide now has a rule for it.
+- **Limits.** One judge, who also wrote the guide. Two pages per group. SKILL.md itself
+  uses a Karachi to Sost truck as an example, so every freight page had that hint. The
+  guide's new rules have not been tested.
+
+## Does the combined skill help? Test of 31 December 2026
+
+Two new builders each made the bakery page with this version. The brief and tools were the
+same as for the four bakery pages above. The target was set before building: match the
+best earlier pair overall, beat the best pair on motion, paint within 2 seconds on a first
+visit, and pass the audit. Scores are in
+[../tests/2026-12-31-combined-scores.csv](../tests/2026-12-31-combined-scores.csv).
+
+| Bakery pair | Overall | Motion | First paint, first visit |
+|---|---|---|---|
+| Without the animation guide | 8.30 | 8.25 | 0.4 to 2.2s |
+| With the animation guide | 8.24 | 8.35 | 1.8 to 7.3s |
+| Combined skill | 8.42 | 8.65 | 0.5 to 2.5s |
+
+- **Result.** Scores and audit passed. First paint passed in every run of one page and in
+  five of six runs of the other, whose slowest was 2.5 seconds.
+- **What changed.** Both pages hold one ground, carry the loaf through the page, and show
+  their text before the bread is drawn. The blank first visit is gone.
+- **What went wrong.** One page counts down "27 loaves left of sixty" as you scroll. That
+  could be read as live stock, so the truth rule now covers it.
+- **Limits.** One judge, who wrote part of the skill and knew which pages were new. Two
+  pages, one brief. The freight brief was not repeated, and neither page was tried on a
+  real phone or in Safari.
+
 ## Rules without a site behind them
 
 Loading and response targets are Core Web Vitals. Contrast, the 24px minimum
 target (level AA) and the five-second pause rule (level A) are WCAG 2.2. The 44px
 target is a more comfortable size than WCAG's minimum. Section spacing and the
 stop signs about intros, progress lines and phone menus come from building and
-correcting the AutoDrive site.
+correcting the AutoDrive site. The guides on creative direction, art direction,
+composition, typography, interaction and responsive design are craft advice added on
+31 December 2026. No site was measured for them.
 
 ## Sources
 
