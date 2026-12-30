@@ -90,7 +90,7 @@ function shotAt(list: Shot[], progress: number): Shot {
  * With reduced motion, or without JavaScript, the same details are three stills.
  */
 export function Beam() {
-  const sectionRef = useRef<HTMLElement>(null);
+  const trackRef = useRef<HTMLDivElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const cameraRef = useRef<HTMLDivElement>(null);
   const darkRef = useRef<HTMLDivElement>(null);
@@ -98,7 +98,7 @@ export function Beam() {
   const titleRef = useRef<HTMLDivElement>(null);
   const linesRef = useRef<HTMLUListElement>(null);
 
-  const { scrollYProgress } = useScroll({ target: sectionRef, offset: ["start start", "end end"] });
+  const { scrollYProgress } = useScroll({ target: trackRef, offset: ["start start", "end end"] });
   // Rounds off the steps of a mouse wheel. The page itself is never slowed.
   const progress = useSpring(scrollYProgress, { stiffness: 220, damping: 36, mass: 0.4 });
 
@@ -117,10 +117,9 @@ export function Beam() {
 
     const dark = darkRef.current!;
     dark.style.background = `radial-gradient(${shot.rx * photoWidth}px ${shot.ry * photoWidth}px at ${x + shot.bx * photoWidth}px ${y + shot.by * photoWidth / RATIO}px, transparent 18%, rgb(4 5 6 / .55) 62%, rgb(4 5 6 / .95))`;
-    // The garage lights come up for the last look, then everything goes out.
+    // The garage lights come up for the last look and stay on until the next section covers them.
     const lights = ramp(p, 0.78, 0.86);
     dark.style.opacity = String(1 - lights);
-    stage.style.setProperty("--out", String(ramp(p, 0.94, 1)));
     glowRef.current!.style.opacity = String(Math.max(ramp(p, 0.2, 0.24) - ramp(p, 0.34, 0.4), lights));
 
     titleRef.current!.style.opacity = String(1 - ramp(p, 0.07, 0.14));
@@ -140,8 +139,9 @@ export function Beam() {
   }, [draw, progress]);
 
   return (
-    <section ref={sectionRef} aria-label="Follow the beam">
+    <section aria-label="Follow the beam">
       <div className={`${styles.beam} relative`}>
+        <div ref={trackRef} aria-hidden="true" className={`${styles.beamTrack} absolute inset-x-0 top-0`} />
         <div ref={stageRef} className="sticky top-0 h-svh overflow-hidden bg-[#040506]">
           <div ref={cameraRef} className={styles.camera}>
             <Image

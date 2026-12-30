@@ -212,9 +212,17 @@
 }
 
 /* ---------- Follow the beam ---------- */
-/* Three screens of scrolling on desktop, a little over two on a phone. */
+/* Three screens of scrolling on desktop, a little over two on a phone. The stage then
+   stays for one more, while the next section slides over it. */
 .beam {
-  height: 400svh;
+  --track: 400svh;
+  height: calc(var(--track) + 100svh);
+}
+.beamTrack {
+  height: var(--track);
+}
+.afterBeam {
+  margin-top: -100svh;
 }
 .camera {
   position: absolute;
@@ -227,7 +235,6 @@
 }
 .beamShade {
   background:
-    linear-gradient(rgb(4 5 6 / var(--out, 0)) 0 0),
     linear-gradient(to bottom, var(--ds-surface-sunken), transparent 16%, transparent 58%, rgb(4 5 6 / 0.8));
 }
 .beamStills {
@@ -235,7 +242,7 @@
 }
 @media (max-aspect-ratio: 1 / 1) {
   .beam {
-    height: 330svh;
+    --track: 330svh;
   }
 }
 @media (prefers-reduced-motion: reduce), (scripting: none) {
@@ -244,6 +251,9 @@
   }
   .beamStills {
     display: block;
+  }
+  .afterBeam {
+    margin-top: 0;
   }
 }
 

@@ -8,7 +8,7 @@ export function Services() {
   return (
     <section
       id="services"
-      className="relative flex min-h-[max(100svh,640px)] flex-col justify-end overflow-hidden"
+      className={`${styles.afterBeam} relative z-[1] flex min-h-[max(100svh,640px)] flex-col justify-end overflow-hidden bg-surface-sunken`}
     >
       <Image
         data-reveal="ignite"
